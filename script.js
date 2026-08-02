@@ -5,8 +5,7 @@
   const ROUTE_KEY = "icbt-sis-concept-route";
   const MOBILE_NAV_QUERY = "(max-width: 920px)";
   const BOOT_STARTED_AT = Date.now();
-  const STUDENT_NAME = "Vinod Somersingh";
-  const STUDENT_INITIALS = "VS";
+  const STUDENT_NAME = "Vineth Samarasinghe";
   const SKELETON_ROUTES = new Set([
     "profile", "payment-status", "assignment-schedules", "assignment-submissions",
     "view-class-details", "library-membership", "reserve-library-books",
@@ -15,13 +14,10 @@
   ]);
 
   const student = {
-    preferredName: "Vinod",
     displayName: STUDENT_NAME,
-    initials: STUDENT_INITIALS,
     fullName: STUDENT_NAME,
-    firstName: "Vinod",
-    lastName: "Somersingh",
-    initialsName: "V. Somersingh",
+    firstName: "Vineth",
+    lastName: "Samarasinghe",
     certificateName: STUDENT_NAME,
     registrationNumber: "CL/OTHMFL3/24/001",
     awardingBody: "OTHM",
@@ -34,7 +30,7 @@
     nicOrPassport: "200400000000",
     mobileNumber: "(+94) 070 000 0000",
     homeNumber: "(+94) 011 000 0000",
-    email: "vinod.somersingh@example.com",
+    email: "vineth.samarasinghe@example.com",
     universityNumber: "Pending allocation"
   };
 
@@ -663,8 +659,6 @@
     els.payHereBtn = document.getElementById("payHereBtn");
     els.forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
     els.loginThemeToggle = document.getElementById("loginThemeToggle");
-    els.sidebarThemeToggle = document.getElementById("sidebarThemeToggle");
-    els.sidebarThemeMode = document.getElementById("sidebarThemeMode");
     els.appBoot = document.getElementById("appBoot");
     els.appShell = document.getElementById("appShell");
     els.menuToggle = document.getElementById("menuToggle");
@@ -688,7 +682,7 @@
   }
 
   function syncStudentIdentity() {
-    els.studentAvatar.textContent = student.initials;
+    els.studentAvatar.innerHTML = simpleUserIcon("student-profile-icon student-profile-icon--header");
     els.studentName.textContent = student.displayName;
     els.studentChip.setAttribute("aria-label", `Open ${student.displayName} student profile`);
   }
@@ -699,7 +693,6 @@
     els.payHereBtn.addEventListener("click", openPayHereModal);
     els.forgotPasswordBtn.addEventListener("click", openForgotPasswordModal);
     els.loginThemeToggle.addEventListener("click", toggleTheme);
-    els.sidebarThemeToggle.addEventListener("click", toggleTheme);
     els.logoutBtn.addEventListener("click", logout);
     els.menuToggle.addEventListener("click", openDrawer);
     els.closeDrawer.addEventListener("click", closeDrawer);
@@ -752,19 +745,25 @@
   function handleLogin(event) {
     event.preventDefault();
     setLoginLoading(true);
+    const loginDelay = prefersReducedMotion() ? 300 : 750;
     window.setTimeout(() => {
       sessionStorage.setItem(LOGIN_KEY, "true");
       setLoginLoading(false);
+      els.appShell.classList.add("is-login-reveal");
       showApp("home");
+      window.setTimeout(
+        () => els.appShell.classList.remove("is-login-reveal"),
+        prefersReducedMotion() ? 20 : 340
+      );
       showToast("Welcome back", "You are now viewing the SIS concept dashboard.", "success");
-    }, 560);
+    }, loginDelay);
   }
 
   function setLoginLoading(isLoading) {
     els.loginButton.disabled = isLoading;
     els.loginButton.classList.toggle("is-loading", isLoading);
     els.loginButton.setAttribute("aria-busy", String(isLoading));
-    els.loginButton.querySelector(".button-label").textContent = isLoading ? "Signing in" : "Login";
+    els.loginButton.querySelector(".button-label").textContent = isLoading ? "Signing in\u2026" : "Login";
   }
 
   function initTheme() {
@@ -788,15 +787,10 @@
   function syncThemeToggleUI() {
     const isDark = state.theme === "dark";
     const label = isDark ? "Switch to light mode" : "Switch to dark mode";
-    [els.loginThemeToggle, els.sidebarThemeToggle].forEach((button) => {
-      if (!button) return;
-      button.setAttribute("aria-pressed", String(isDark));
-      button.setAttribute("aria-label", label);
-      button.setAttribute("data-tooltip", isDark ? "Light mode" : "Dark mode");
-    });
-    if (els.sidebarThemeMode) {
-      els.sidebarThemeMode.textContent = isDark ? "Dark" : "Light";
-    }
+    if (!els.loginThemeToggle) return;
+    els.loginThemeToggle.setAttribute("aria-pressed", String(isDark));
+    els.loginThemeToggle.setAttribute("aria-label", label);
+    els.loginThemeToggle.setAttribute("data-tooltip", label);
   }
 
   async function finishInitialBoot() {
@@ -823,10 +817,10 @@
         waitForImage("assets/brand/ICBT-No1-for-light-bg-scaled.png"),
         waitForImage("assets/images/icbt-campus-building.png")
       ]),
-      new Promise((resolve) => window.setTimeout(resolve, prefersReducedMotion() ? 100 : 820))
+      new Promise((resolve) => window.setTimeout(resolve, prefersReducedMotion() ? 100 : 860))
     ]);
 
-    const minimumDuration = prefersReducedMotion() ? 80 : 560;
+    const minimumDuration = prefersReducedMotion() ? 80 : 700;
     const remaining = Math.max(0, minimumDuration - (Date.now() - BOOT_STARTED_AT));
     window.setTimeout(() => {
       document.documentElement.classList.remove("is-booting");
@@ -848,6 +842,7 @@
   }
 
   function showLogin() {
+    els.appShell.classList.remove("is-login-reveal");
     els.loginScreen.hidden = false;
     els.appShell.hidden = true;
     els.skipLink.setAttribute("href", "#loginForm");
@@ -1352,7 +1347,7 @@
     return `
       <div class="dashboard-grid">
         <section class="welcome-panel academic-workspace" aria-labelledby="dashboardWelcome">
-          <p class="eyebrow">Welcome back, ${escapeHtml(student.preferredName)}</p>
+          <p class="eyebrow">Welcome back, ${escapeHtml(student.displayName)}</p>
           <h2 id="dashboardWelcome">Academic Workspace</h2>
           <div class="welcome-meta">
             <span class="status-pill">Batch ${escapeHtml(student.batch)}</span>
@@ -1461,7 +1456,7 @@
       ["First name", student.firstName],
       ["Last name", student.lastName],
       ["Full name", student.fullName],
-      ["Name with initials", student.initialsName],
+      ["Name with initials", student.displayName],
       ["Certificate name", student.certificateName],
       ["Gender", student.gender],
       ["Date of birth", student.dateOfBirth],
@@ -1476,10 +1471,10 @@
         <section class="profile-summary" aria-labelledby="profileSummaryTitle">
           <div class="profile-portrait">
             <div
-              class="profile-avatar"
+              class="profile-avatar profile-photo-frame profile-photo-placeholder"
               role="img"
-              aria-label="${escapeHtml(student.displayName)} monogram avatar"
-            >${escapeHtml(student.initials)}</div>
+              aria-label="Generic profile illustration for ${escapeHtml(student.displayName)}"
+            >${simpleUserIcon("student-profile-icon student-profile-icon--portrait")}</div>
             <div class="profile-actions" aria-label="Profile actions">
               <button
                 id="editProfileBtn"
@@ -3233,6 +3228,14 @@
   function icon(name, className = "icon") {
     const path = iconPaths[name] || iconPaths.file;
     return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+  }
+
+  function simpleUserIcon(className = "student-profile-icon") {
+    return `
+      <svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4.5 21c.8-4.5 3.3-7 7.5-7s6.7 2.5 7.5 7"></path>
+      </svg>`;
   }
 
   function escapeHtml(value) {
