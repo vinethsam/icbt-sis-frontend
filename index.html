@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Front-end redesign mockup of the ICBT Student Information System."
+    >
+    <meta name="theme-color" content="#0a5599">
+    <title>ICBT Student Information System</title>
+    <link rel="icon" type="image/png" href="icbt-logo--80x80.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&display=swap"
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      // Apply saved/preferred theme before first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var stored = localStorage.getItem("icbtSisTheme");
+          var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (err) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+      <div class="login-shell">
+        <aside class="login-brand-panel" aria-label="ICBT Student Information System overview">
+          <div class="login-brand-content">
+            <img
+              src="ICBT-No1-for-light-bg-scaled.png"
+              alt="ICBT Campus, Sri Lanka's number one private university"
+              class="brand-logo"
+            >
+            <div class="login-introduction">
+              <h1>Student Information System</h1>
+              <p class="login-lead">
+                Access your academic information, class schedules, payments and
+                student services.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <main class="login-main" aria-label="Login">
+          <form id="loginForm" class="login-card" novalidate>
+            <div class="login-copy-head">
+              <div class="login-copy">
+                <p class="eyebrow">Student portal</p>
+                <h2 id="loginTitle">Sign in to ICBT</h2>
+              </div>
+              <button
+                id="loginThemeToggle"
+                type="button"
+                class="icon-button theme-toggle tooltip-end"
+                data-tooltip="Dark mode"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+              >
+                <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.85 1.85M17.55 17.55l1.85 1.85M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.85-1.85M17.55 6.45l1.85-1.85"></path>
+                </svg>
+                <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.5 14.4A8.5 8.5 0 1 1 9.6 3.5a7 7 0 0 0 10.9 10.9Z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="form-stack">
+              <div class="field-group">
+                <label for="username">Username</label>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Enter your username"
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="password">Password</label>
+                <div class="password-field">
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                  >
+                  <button
+                    id="passwordToggle"
+                    class="icon-button tooltip-end"
+                    type="button"
+                    data-tooltip="Show password"
+                    aria-label="Show password"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="login-options">
+                <label class="check-row" for="rememberMe">
+                  <input id="rememberMe" name="rememberMe" type="checkbox">
+                  <span>Remember me</span>
+                </label>
+                <button id="forgotPasswordBtn" type="button" class="text-button">
+                  Forgot your password?
+                </button>
+              </div>
+
+              <div class="human-verification" aria-label="Mock human verification">
+                <span class="verification-checkbox" aria-hidden="true"></span>
+                <span class="verification-label">Verify you are human</span>
+                <span class="verification-security">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2 5 5v6c0 4.5 2.8 8.7 7 10 4.2-1.3 7-5.5 7-10V5l-7-3Z"></path>
+                    <path d="M9.5 12.4 11.2 14l3.5-4"></path>
+                  </svg>
+                  Secure access
+                </span>
+              </div>
+
+              <button id="loginButton" type="submit" class="primary-button">
+                <span class="button-label">Login</span>
+                <span class="button-spinner" aria-hidden="true"></span>
+              </button>
+              <button id="payHereBtn" type="button" class="secondary-button">
+                Pay Here
+              </button>
+            </div>
+          </form>
+        </main>
+      </div>
+
+      <footer class="login-footer" aria-label="Login footer">
+        <span>&copy; 2026 International College of Business and Technology</span>
+        <span>Student Information System</span>
+        <button type="button" data-footer-action="privacy">Privacy</button>
+        <button type="button" data-footer-action="support">Help and Support</button>
+        <button type="button" data-footer-action="contact">Contact</button>
+        <span>SIS Concept v1.0</span>
+      </footer>
+    </section>
+
+    <div id="appShell" class="app-shell" hidden>
+      <header class="app-header">
+        <div class="header-brand">
+          <button
+            id="menuToggle"
+            type="button"
+            class="icon-button menu-toggle"
+            data-tooltip="Menu"
+            aria-label="Open navigation"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+          <img src="ICBT.png" alt="ICBT Campus logo" class="header-logo">
+          <div class="header-identity">
+            <span class="header-divider" aria-hidden="true"></span>
+            <p class="header-title">Student Information System</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-button"
+            data-route="home"
+            data-tooltip="Home"
+            aria-label="Home"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"></path>
+            </svg>
+          </button>
+
+          <div class="notification-wrap">
+            <button
+              id="notificationToggle"
+              type="button"
+              class="icon-button notification-button tooltip-end"
+              data-tooltip="Notifications"
+              aria-label="Open notifications"
+              aria-expanded="false"
+              aria-controls="notificationDropdown"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                <path d="M10 21h4"></path>
+              </svg>
+              <span class="notification-badge">3</span>
+            </button>
+            <div id="notificationDropdown" class="notification-dropdown" hidden></div>
+          </div>
+
+          <button
+            id="headerThemeToggle"
+            type="button"
+            class="icon-button theme-toggle"
+            data-tooltip="Dark mode"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.85 1.85M17.55 17.55l1.85 1.85M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.85-1.85M17.55 6.45l1.85-1.85"></path>
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.4A8.5 8.5 0 1 1 9.6 3.5a7 7 0 0 0 10.9 10.9Z"></path>
+            </svg>
+          </button>
+
+          <button
+            id="studentChip"
+            type="button"
+            class="student-chip"
+            data-route="profile"
+            data-tooltip="Open student profile"
+            aria-label="Open student profile"
+          >
+            <span id="studentAvatar" class="student-avatar" aria-hidden="true"></span>
+            <span id="studentName" class="student-chip-text"></span>
+          </button>
+
+          <button
+            id="logoutBtn"
+            type="button"
+            class="icon-button logout-button tooltip-end"
+            data-tooltip="Logout"
+            aria-label="Logout"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17 15 12l-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M21 3v18"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+
+      <div class="app-body">
+        <aside id="sidebar" class="sidebar" aria-label="Student services navigation">
+          <div class="sidebar-head">
+            <span class="sidebar-title">Student Services</span>
+            <button
+              id="closeDrawer"
+              type="button"
+              class="icon-button drawer-close tooltip-end"
+              data-tooltip="Close menu"
+              aria-label="Close navigation"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <nav id="sidebarNav" class="sidebar-nav" aria-label="Portal navigation"></nav>
+        </aside>
+
+        <main id="mainContent" class="main-content" tabindex="-1">
+          <div class="content-frame">
+            <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+            <div class="page-heading">
+              <p id="pageKicker" class="eyebrow">Student portal</p>
+              <h1 id="pageTitle">Welcome</h1>
+            </div>
+            <div id="pageOutlet" class="page-outlet"></div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="app-footer" aria-label="Application footer">
+        <span>&copy; 2026 International College of Business and Technology</span>
+        <span>Student Information System</span>
+        <button type="button" data-footer-action="privacy">Privacy</button>
+        <button type="button" data-footer-action="support">Help and Support</button>
+        <button type="button" data-footer-action="contact">Contact</button>
+        <span>SIS Concept v1.0</span>
+      </footer>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>
