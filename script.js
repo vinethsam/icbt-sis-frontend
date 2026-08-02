@@ -4,17 +4,24 @@
   const LOGIN_KEY = "icbt-sis-concept-logged-in";
   const ROUTE_KEY = "icbt-sis-concept-route";
   const MOBILE_NAV_QUERY = "(max-width: 920px)";
-  const STUDENT_NAME = "Vineth Samarasinghe";
+  const BOOT_STARTED_AT = Date.now();
+  const STUDENT_NAME = "Vinod Somersingh";
   const STUDENT_INITIALS = "VS";
+  const SKELETON_ROUTES = new Set([
+    "profile", "payment-status", "assignment-schedules", "assignment-submissions",
+    "view-class-details", "library-membership", "reserve-library-books",
+    "graduation-schedule", "register-for-graduation", "make-payments",
+    "upload-payment-receipts"
+  ]);
 
   const student = {
-    preferredName: "Vineth",
+    preferredName: "Vinod",
     displayName: STUDENT_NAME,
     initials: STUDENT_INITIALS,
     fullName: STUDENT_NAME,
-    firstName: "Vineth",
-    lastName: "Samarasinghe",
-    initialsName: "V. Samarasinghe",
+    firstName: "Vinod",
+    lastName: "Somersingh",
+    initialsName: "V. Somersingh",
     certificateName: STUDENT_NAME,
     registrationNumber: "CL/OTHMFL3/24/001",
     awardingBody: "OTHM",
@@ -27,7 +34,7 @@
     nicOrPassport: "200400000000",
     mobileNumber: "(+94) 070 000 0000",
     homeNumber: "(+94) 011 000 0000",
-    email: "vineth.samarasinghe@example.com",
+    email: "vinod.somersingh@example.com",
     universityNumber: "Pending allocation"
   };
 
@@ -109,7 +116,7 @@
     },
     schedule: [
       {
-        month: "Aug",
+        month: "August",
         day: "03",
         time: "09:00 - 11:30",
         module: "Academic English and Study Skills",
@@ -117,7 +124,7 @@
         room: "Colombo A-204"
       },
       {
-        month: "Aug",
+        month: "August",
         day: "05",
         time: "13:00 - 15:00",
         module: "Foundation Mathematics",
@@ -125,7 +132,7 @@
         room: "Online classroom"
       },
       {
-        month: "Aug",
+        month: "August",
         day: "07",
         time: "10:30 - 12:30",
         module: "Business Environment",
@@ -134,6 +141,148 @@
       }
     ]
   };
+
+  const assignmentData = [
+    {
+      id: "english-portfolio",
+      module: "Academic English and Study Skills",
+      assignment: "Portfolio",
+      issueDate: "2026-08-05",
+      submissionDate: "2026-08-19",
+      status: "Submitted",
+      submission: "Uploaded",
+      fileName: "academic-english-portfolio.pdf",
+      feedback: "Awaiting tutor feedback"
+    },
+    {
+      id: "mathematics-coursework",
+      module: "Foundation Mathematics",
+      assignment: "Coursework-Based Assignment",
+      issueDate: "2026-08-08",
+      submissionDate: "2026-08-22",
+      status: "Submitted",
+      submission: "Uploaded",
+      fileName: "foundation-mathematics-coursework.pdf",
+      feedback: "Awaiting tutor feedback"
+    },
+    {
+      id: "computing-portfolio",
+      module: "Foundation Computing",
+      assignment: "D/617/3716 Portfolio",
+      issueDate: "2026-08-12",
+      submissionDate: "2026-08-26",
+      status: "Submitted",
+      submission: "Uploaded",
+      fileName: "d6173716-portfolio.pdf",
+      feedback: "Initial review in progress"
+    },
+    {
+      id: "computing-presentation",
+      module: "Foundation Computing",
+      assignment: "D/617/3716 Presentation",
+      issueDate: "2026-08-15",
+      submissionDate: "2026-08-29",
+      status: "Awaiting Review",
+      submission: "Presentation Scheduled",
+      fileName: "Presentation materials recorded in the portal",
+      feedback: "Feedback will appear after the presentation"
+    }
+  ];
+
+  const classScheduleData = [
+    { id: "class-03", date: "2026-08-03", title: "Academic English and Study Skills", time: "09:00-11:00", location: "Lecture Hall B", lecturer: "Academic Team", delivery: "On campus" },
+    { id: "class-05", date: "2026-08-05", title: "Foundation Mathematics", time: "13:00-15:00", location: "Room C302", lecturer: "Academic Team", delivery: "On campus" },
+    { id: "class-07", date: "2026-08-07", title: "Foundation Computing", time: "09:30-12:00", location: "Computing Lab 2", lecturer: "Academic Team", delivery: "Practical lab" },
+    { id: "class-10", date: "2026-08-10", title: "Study Skills Workshop", time: "10:00-11:30", location: "Online via Student Portal", lecturer: "Student Success Team", delivery: "Online" },
+    { id: "class-12", date: "2026-08-12", title: "Foundation Mathematics Tutorial", time: "13:00-14:30", location: "Room C302", lecturer: "Academic Team", delivery: "On campus" },
+    { id: "class-17", date: "2026-08-17", title: "Foundation Computing Lab", time: "09:00-12:00", location: "Computing Lab 2", lecturer: "Academic Team", delivery: "Practical lab" },
+    { id: "class-21", date: "2026-08-21", title: "Academic English Presentation Practice", time: "11:00-13:00", location: "Lecture Hall B", lecturer: "Academic Team", delivery: "On campus" },
+    { id: "class-26", date: "2026-08-26", title: "Assignment Support Session", time: "14:00-16:00", location: "Online via Student Portal", lecturer: "Academic Support Team", delivery: "Online" },
+    { id: "class-28", date: "2026-08-28", title: "Foundation Computing Revision", time: "09:30-11:30", location: "Room C302", lecturer: "Academic Team", delivery: "On campus" }
+  ];
+
+  const uploadedSchedules = [
+    { id: "foundation-timetable", title: "Foundation Programme Timetable - August 2026", published: "2026-07-28", type: "PDF" },
+    { id: "exam-preparation", title: "Examination Preparation Sessions - August 2026", published: "2026-08-01", type: "PDF" }
+  ];
+
+  const libraryMembership = {
+    status: "Active",
+    number: "LIB-2026-0148",
+    startDate: "2026-01-15",
+    expiryDate: "2026-12-31",
+    borrowingLimit: "4 books",
+    borrowed: "2",
+    fines: "LKR 0.00",
+    loans: [
+      { id: "loan-algorithms", title: "Introduction to Algorithms", dueDate: "2026-08-12", status: "On Loan" },
+      { id: "loan-writing", title: "Academic Writing for Students", dueDate: "2026-08-18", status: "On Loan" }
+    ]
+  };
+
+  const librarySubjects = [
+    "All Subjects", "No Subject", "Management", "Strategic Management", "Marketing",
+    "Economics", "Research", "Human Resource Management", "Accounting", "Finance",
+    "Statistics", "Organisational Behaviour", "Leadership", "Operations Management",
+    "Project Management", "Psychology", "Nursing", "Law", "Language",
+    "Quantity Surveying", "Computing", "Algorithms"
+  ];
+
+  const libraryBooks = [
+    { id: "algorithms-live-by", title: "Algorithms to Live By", author: "Brian Christian and Tom Griffiths", isbn: "9780007547999", subject: "Algorithms", available: 1 },
+    { id: "introduction-algorithms", title: "Introduction to Algorithms", author: "Thomas H. Cormen et al.", isbn: "9780262046305", subject: "Computing", available: 2 },
+    { id: "grokking-algorithms", title: "Grokking Algorithms", author: "Aditya Bhargava", isbn: "9781617292231", subject: "Algorithms", available: 1 },
+    { id: "academic-writing", title: "The Essentials of Academic Writing", author: "Derek Soles", isbn: "9781111352523", subject: "Language", available: 3 },
+    { id: "marketing-principles", title: "Principles of Marketing", author: "Philip Kotler and Gary Armstrong", isbn: "9781292449364", subject: "Marketing", available: 2 },
+    { id: "business-statistics", title: "Business Statistics", author: "J. K. Sharma", isbn: "9789352603831", subject: "Statistics", available: 0 }
+  ];
+
+  const graduationEvents = [
+    {
+      id: "partner-undergraduate",
+      title: "ICBT Partner University Undergraduate Graduation 2026",
+      date: "2026-11-28",
+      time: "09:30 AM",
+      location: "BMICH, Colombo",
+      programmes: [
+        "BSc (Hons) Software Engineering", "BSc (Hons) Business Information Systems",
+        "BSc (Hons) Information Technology", "BSc (Hons) Business and Management",
+        "BSc (Hons) Psychology", "BSc (Hons) Biomedical Science",
+        "BSc (Hons) Data Science", "BSc (Hons) Digital Marketing Management"
+      ]
+    },
+    {
+      id: "diploma-awards",
+      title: "ICBT Diploma and Higher Diploma Awards Ceremony 2026",
+      date: "2026-12-12",
+      time: "01:30 PM",
+      location: "Nelum Pokuna Theatre, Colombo",
+      programmes: [
+        "Higher Diploma in Computing and Software Engineering", "Higher Diploma in Business Management",
+        "Higher Diploma in Quantity Surveying", "Diploma in English", "Diploma in Psychology",
+        "Diploma in Nursing", "Diploma in Digital Marketing"
+      ]
+    }
+  ];
+
+  const paymentWorkflowData = {
+    plan: [
+      { date: "2026-08-25", amount: "LKR 10,000.00" },
+      { date: "2026-09-25", amount: "LKR 10,000.00" },
+      { date: "2026-10-25", amount: "LKR 10,000.00" }
+    ],
+    penalties: [
+      { id: "penalty-1", added: "2026-04-25", extra: "2026-05-25", amount: "LKR 2,000.00" },
+      { id: "penalty-2", added: "2026-05-25", extra: "2026-06-25", amount: "LKR 2,000.00" },
+      { id: "penalty-3", added: "2026-06-25", extra: "2026-07-25", amount: "LKR 2,000.00" },
+      { id: "penalty-4", added: "2026-07-25", extra: "2026-08-25", amount: "LKR 2,000.00" }
+    ]
+  };
+
+  const paymentReceipts = [
+    { id: "RCP-2026-00481", date: "2026-06-04", amount: "LKR 15,000.00", status: "Approved", method: "Bank Transfer", reference: "BT-0604-481", notes: "Semester fee deposit" },
+    { id: "RCP-2026-00632", date: "2026-07-22", amount: "LKR 10,000.00", status: "Under Review", method: "Direct Bank Deposit", reference: "DB-0722-632", notes: "Receipt submitted for finance review" }
+  ];
 
   const notifications = [
     {
@@ -451,7 +600,16 @@
     printer: '<path d="M6 9V3h12v6"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6z"></path>',
     wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"></path><path d="M16 12h6v5h-6a2.5 2.5 0 0 1 0-5Z"></path>',
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path>',
-    lock: '<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>'
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>',
+    eye: '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="3"></circle>',
+    search: '<circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"></path>',
+    plus: '<path d="M12 5v14M5 12h14"></path>',
+    arrowLeft: '<path d="m15 18-6-6 6-6"></path>',
+    arrowRight: '<path d="m9 18 6-6-6-6"></path>',
+    calendarPlus: '<rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5"></path>',
+    refresh: '<path d="M20 7v5h-5"></path><path d="M4 17v-5h5"></path><path d="M6.1 8.4A7 7 0 0 1 18.8 7L20 12M4 12l1.2 5A7 7 0 0 0 17.9 15.6"></path>',
+    external: '<path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>'
   };
 
   const state = {
@@ -460,7 +618,17 @@
     openGroupId: "student-profile",
     drawerOpen: false,
     lastFocused: null,
-    toastId: 0
+    toastId: 0,
+    visitedRoutes: new Set(),
+    routeToken: 0,
+    scheduleSource: "daily",
+    calendarView: "month",
+    calendarDate: new Date(2026, 7, 3),
+    expandedGraduationEvents: new Set(),
+    bookFilters: { title: "", author: "", isbn: "", subject: "All Subjects" },
+    paymentOption: "full",
+    paymentMethod: "online",
+    partPaymentAmount: ""
   };
 
   const els = {};
@@ -477,10 +645,11 @@
     renderNotifications();
 
     if (sessionStorage.getItem(LOGIN_KEY) === "true") {
-      showApp(sessionStorage.getItem(ROUTE_KEY) || "home");
+      showApp(sessionStorage.getItem(ROUTE_KEY) || "home", { initial: true });
     } else {
       showLogin();
     }
+    finishInitialBoot();
   }
 
   function cacheElements() {
@@ -494,7 +663,9 @@
     els.payHereBtn = document.getElementById("payHereBtn");
     els.forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
     els.loginThemeToggle = document.getElementById("loginThemeToggle");
-    els.headerThemeToggle = document.getElementById("headerThemeToggle");
+    els.sidebarThemeToggle = document.getElementById("sidebarThemeToggle");
+    els.sidebarThemeMode = document.getElementById("sidebarThemeMode");
+    els.appBoot = document.getElementById("appBoot");
     els.appShell = document.getElementById("appShell");
     els.menuToggle = document.getElementById("menuToggle");
     els.closeDrawer = document.getElementById("closeDrawer");
@@ -528,13 +699,16 @@
     els.payHereBtn.addEventListener("click", openPayHereModal);
     els.forgotPasswordBtn.addEventListener("click", openForgotPasswordModal);
     els.loginThemeToggle.addEventListener("click", toggleTheme);
-    els.headerThemeToggle.addEventListener("click", toggleTheme);
+    els.sidebarThemeToggle.addEventListener("click", toggleTheme);
     els.logoutBtn.addEventListener("click", logout);
     els.menuToggle.addEventListener("click", openDrawer);
     els.closeDrawer.addEventListener("click", closeDrawer);
     els.drawerOverlay.addEventListener("click", closeDrawer);
     els.sidebarNav.addEventListener("click", handleSidebarClick);
     els.pageOutlet.addEventListener("click", handlePageClick);
+    els.pageOutlet.addEventListener("submit", handlePageSubmit);
+    els.pageOutlet.addEventListener("change", handlePageChange);
+    els.pageOutlet.addEventListener("input", handlePageInput);
     els.notificationToggle.addEventListener("click", toggleNotifications);
 
     document.addEventListener("click", handleDocumentClick);
@@ -602,6 +776,7 @@
   function toggleTheme() {
     state.theme = state.theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.style.colorScheme = state.theme;
     try {
       localStorage.setItem("icbtSisTheme", state.theme);
     } catch (err) {
@@ -613,12 +788,54 @@
   function syncThemeToggleUI() {
     const isDark = state.theme === "dark";
     const label = isDark ? "Switch to light mode" : "Switch to dark mode";
-    [els.loginThemeToggle, els.headerThemeToggle].forEach((button) => {
+    [els.loginThemeToggle, els.sidebarThemeToggle].forEach((button) => {
       if (!button) return;
       button.setAttribute("aria-pressed", String(isDark));
       button.setAttribute("aria-label", label);
       button.setAttribute("data-tooltip", isDark ? "Light mode" : "Dark mode");
     });
+    if (els.sidebarThemeMode) {
+      els.sidebarThemeMode.textContent = isDark ? "Dark" : "Light";
+    }
+  }
+
+  async function finishInitialBoot() {
+    const waitForImage = (src) =>
+      new Promise((resolve) => {
+        const imageElement = new Image();
+        const timer = window.setTimeout(resolve, 720);
+        const finish = () => {
+          window.clearTimeout(timer);
+          resolve();
+        };
+        imageElement.addEventListener("load", finish, { once: true });
+        imageElement.addEventListener("error", finish, { once: true });
+        imageElement.src = src;
+        if (imageElement.complete) finish();
+      });
+
+    const fontReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    await Promise.race([
+      Promise.allSettled([
+        fontReady,
+        waitForImage("assets/brand/icbt-logo--80x80.png"),
+        waitForImage("assets/brand/ICBT.png"),
+        waitForImage("assets/brand/ICBT-No1-for-light-bg-scaled.png"),
+        waitForImage("assets/images/icbt-campus-building.png")
+      ]),
+      new Promise((resolve) => window.setTimeout(resolve, prefersReducedMotion() ? 100 : 820))
+    ]);
+
+    const minimumDuration = prefersReducedMotion() ? 80 : 560;
+    const remaining = Math.max(0, minimumDuration - (Date.now() - BOOT_STARTED_AT));
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("is-booting");
+      document.documentElement.classList.add("is-ready");
+      if (els.appBoot) {
+        els.appBoot.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => els.appBoot.remove(), prefersReducedMotion() ? 0 : 240);
+      }
+    }, remaining);
   }
 
   function togglePasswordVisibility() {
@@ -640,12 +857,12 @@
     window.setTimeout(() => els.username.focus(), 60);
   }
 
-  function showApp(route) {
+  function showApp(route, options = {}) {
     els.loginScreen.hidden = true;
     els.appShell.hidden = false;
     els.skipLink.setAttribute("href", "#mainContent");
     renderNav();
-    navigate(routeMap.has(route) ? route : "home", { focus: false });
+    navigate(routeMap.has(route) ? route : "home", { focus: false, initial: options.initial });
   }
 
   function logout() {
@@ -757,6 +974,154 @@
       return;
     }
 
+    const assignmentView = event.target.closest("[data-assignment-view]");
+    if (assignmentView) {
+      openAssignmentDetails(assignmentView.dataset.assignmentView, false);
+      return;
+    }
+
+    const submissionView = event.target.closest("[data-submission-view]");
+    if (submissionView) {
+      openAssignmentDetails(submissionView.dataset.submissionView, true);
+      return;
+    }
+
+    const assignmentDownload = event.target.closest("[data-assignment-download]");
+    if (assignmentDownload) {
+      showToast("Demonstration download", "An assignment brief would download in the live system.", "success");
+      return;
+    }
+
+    const scheduleSource = event.target.closest("[data-schedule-source]");
+    if (scheduleSource) {
+      state.scheduleSource = scheduleSource.dataset.scheduleSource;
+      refreshCurrentPage();
+      return;
+    }
+
+    const calendarView = event.target.closest("[data-calendar-view]");
+    if (calendarView) {
+      state.calendarView = calendarView.dataset.calendarView;
+      refreshCurrentPage();
+      return;
+    }
+
+    const calendarNav = event.target.closest("[data-calendar-nav]");
+    if (calendarNav) {
+      moveCalendar(calendarNav.dataset.calendarNav);
+      return;
+    }
+
+    const calendarEvent = event.target.closest("[data-calendar-event]");
+    if (calendarEvent) {
+      openCalendarEvent(calendarEvent.dataset.calendarEvent);
+      return;
+    }
+
+    const calendarDate = event.target.closest("[data-calendar-date]");
+    if (calendarDate) {
+      openCalendarDate(calendarDate.dataset.calendarDate);
+      return;
+    }
+
+    const documentView = event.target.closest("[data-document-view]");
+    if (documentView) {
+      openScheduleDocument(documentView.dataset.documentView);
+      return;
+    }
+
+    if (event.target.closest("[data-document-download]")) {
+      showToast("Demonstration download", "The selected timetable would download as a PDF.", "success");
+      return;
+    }
+
+    const loanView = event.target.closest("[data-loan-view]");
+    if (loanView) {
+      openLoanDetails(loanView.dataset.loanView);
+      return;
+    }
+
+    const loanRenew = event.target.closest("[data-loan-renew]");
+    if (loanRenew) {
+      openLoanRenewal(loanRenew.dataset.loanRenew);
+      return;
+    }
+
+    if (event.target.closest("[data-clear-book-filters]")) {
+      state.bookFilters = { title: "", author: "", isbn: "", subject: "All Subjects" };
+      refreshCurrentPage();
+      return;
+    }
+
+    const bookReserve = event.target.closest("[data-book-reserve]");
+    if (bookReserve) {
+      openBookReservation(bookReserve.dataset.bookReserve);
+      return;
+    }
+
+    const bookWaitlist = event.target.closest("[data-book-waitlist]");
+    if (bookWaitlist) {
+      const bookItem = libraryBooks.find((item) => item.id === bookWaitlist.dataset.bookWaitlist);
+      showToast("Waitlist request noted", `${bookItem ? bookItem.title : "This title"} was added to the demonstration waitlist.`, "success");
+      return;
+    }
+
+    const graduationToggle = event.target.closest("[data-graduation-toggle]");
+    if (graduationToggle) {
+      const eventId = graduationToggle.dataset.graduationToggle;
+      if (state.expandedGraduationEvents.has(eventId)) state.expandedGraduationEvents.delete(eventId);
+      else state.expandedGraduationEvents.add(eventId);
+      refreshCurrentPage();
+      return;
+    }
+
+    const graduationView = event.target.closest("[data-graduation-view]");
+    if (graduationView) {
+      openGraduationDetails(graduationView.dataset.graduationView);
+      return;
+    }
+
+    if (event.target.closest("[data-graduation-calendar]")) {
+      showToast("Calendar event prepared", "A ceremony calendar entry would be downloaded in the live system.", "success");
+      return;
+    }
+
+    const paymentOption = event.target.closest("[data-payment-option]");
+    if (paymentOption) {
+      state.paymentOption = paymentOption.dataset.paymentOption;
+      refreshCurrentPage();
+      return;
+    }
+
+    const workflowPenalty = event.target.closest("[data-workflow-penalty]");
+    if (workflowPenalty) {
+      const penalty = paymentWorkflowData.penalties.find((item) => item.id === workflowPenalty.dataset.workflowPenalty);
+      openPaymentConfirmation({ title: "Pay penalty item", description: "Late payment penalty", amount: penalty ? penalty.amount : "LKR 2,000.00" });
+      return;
+    }
+
+    if (event.target.closest("[data-confirm-workflow-payment]")) {
+      confirmWorkflowPayment();
+      return;
+    }
+
+    if (event.target.closest("[data-add-receipt]")) {
+      openAddReceiptModal();
+      return;
+    }
+
+    const receiptView = event.target.closest("[data-receipt-view]");
+    if (receiptView) {
+      openReceiptDetails(receiptView.dataset.receiptView);
+      return;
+    }
+
+    const receiptDelete = event.target.closest("[data-receipt-delete]");
+    if (receiptDelete) {
+      confirmReceiptDelete(receiptDelete.dataset.receiptDelete);
+      return;
+    }
+
     const paymentButton = event.target.closest("[data-payment-action]");
     if (paymentButton) {
       handlePaymentAction(paymentButton);
@@ -771,6 +1136,45 @@
     if (event.target.closest("#uploadPhotoBtn")) {
       showToast("Photo upload", "This front-end demonstration does not upload files.", "info");
     }
+  }
+
+  function handlePageSubmit(event) {
+    if (event.target.id !== "bookSearchForm") return;
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    state.bookFilters = {
+      title: String(formData.get("title") || ""),
+      author: String(formData.get("author") || ""),
+      isbn: String(formData.get("isbn") || ""),
+      subject: String(formData.get("subject") || "All Subjects")
+    };
+    const results = els.pageOutlet.querySelector(".library-results");
+    if (results) results.innerHTML = renderBookResults();
+  }
+
+  function handlePageChange(event) {
+    if (event.target.name !== "paymentMethod") return;
+    state.paymentMethod = event.target.value;
+    const method = document.getElementById("reviewMethod");
+    const help = document.getElementById("paymentMethodHelp");
+    if (method) method.textContent = getPaymentMethodLabel();
+    if (help) help.textContent = getPaymentMethodHelp();
+  }
+
+  function handlePageInput(event) {
+    if (event.target.id !== "partPaymentAmount") return;
+    state.partPaymentAmount = event.target.value;
+    validatePartPayment(false);
+    const selected = getPaymentSelection();
+    const amount = document.getElementById("reviewAmount");
+    if (amount) amount.textContent = selected.amount;
+  }
+
+  function refreshCurrentPage() {
+    const meta = routeMap.get(state.currentRoute);
+    els.pageOutlet.innerHTML = renderPageContent(state.currentRoute, meta);
+    els.pageOutlet.classList.add("is-content-ready");
+    window.setTimeout(() => els.pageOutlet.classList.remove("is-content-ready"), 180);
   }
 
   function handleDocumentClick(event) {
@@ -794,46 +1198,95 @@
       route = "home";
     }
 
+    const routeToken = state.routeToken += 1;
     state.currentRoute = route;
     const meta = routeMap.get(route);
     state.openGroupId = meta.groupId || "";
     sessionStorage.setItem(ROUTE_KEY, route);
     renderNav();
-    renderPage(route);
     updateHeaderNav();
     closeNotifications();
     if (isMobileNav()) {
       closeDrawer();
     }
-    if (options.focus) {
-      window.setTimeout(() => els.mainContent.focus(), 30);
+
+    const commitRoute = () => {
+      if (routeToken !== state.routeToken) return;
+      renderPage(route, { initial: options.initial, routeToken });
+      els.pageOutlet.classList.remove("is-leaving");
+      els.pageOutlet.classList.add("is-entering");
+      window.setTimeout(() => els.pageOutlet.classList.remove("is-entering"), 210);
+      if (options.focus) {
+        window.setTimeout(() => els.mainContent.focus(), 30);
+      }
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    };
+
+    if (options.initial || prefersReducedMotion() || !els.pageOutlet.innerHTML.trim()) {
+      commitRoute();
+    } else {
+      els.pageOutlet.classList.add("is-leaving");
+      window.setTimeout(commitRoute, 105);
     }
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
-  function renderPage(route) {
+  function renderPage(route, options = {}) {
     const meta = routeMap.get(route);
     const pageTitle = getPageTitle(route, meta);
     els.pageTitle.textContent = pageTitle;
-    els.pageKicker.textContent = route === "home" ? "Dashboard" : meta.groupTitle || "Student portal";
+    els.pageKicker.textContent = route === "home"
+      ? "Dashboard"
+      : meta.groupTitle && meta.groupTitle !== pageTitle
+        ? meta.groupTitle
+        : "Student services";
     renderBreadcrumb(route, meta, pageTitle);
 
-    if (route === "home") {
-      els.pageOutlet.innerHTML = renderHome();
+    const shouldShowSkeleton = SKELETON_ROUTES.has(route) && !options.initial && !state.visitedRoutes.has(route);
+    state.visitedRoutes.add(route);
+    if (!shouldShowSkeleton) {
+      els.pageOutlet.innerHTML = renderPageContent(route, meta);
       return;
     }
 
-    if (route === "profile") {
-      els.pageOutlet.innerHTML = renderProfile();
-      return;
-    }
+    els.pageOutlet.innerHTML = renderPageSkeleton(pageTitle);
+    window.setTimeout(() => {
+      if (options.routeToken !== state.routeToken || state.currentRoute !== route) return;
+      els.pageOutlet.innerHTML = renderPageContent(route, meta);
+      els.pageOutlet.classList.add("is-content-ready");
+      window.setTimeout(() => els.pageOutlet.classList.remove("is-content-ready"), 200);
+    }, prefersReducedMotion() ? 0 : 320);
+  }
 
-    if (route === "payment-status") {
-      els.pageOutlet.innerHTML = renderPaymentStatus();
-      return;
-    }
+  function renderPageContent(route, meta) {
+    const renderers = {
+      home: renderHome,
+      profile: renderProfile,
+      "payment-status": renderPaymentStatus,
+      "assignment-schedules": renderAssignmentSchedule,
+      "assignment-submissions": renderAssignmentSubmissions,
+      "view-class-details": renderClassSchedule,
+      "library-membership": renderLibraryMembership,
+      "reserve-library-books": renderReserveLibraryBooks,
+      "graduation-schedule": renderGraduationSchedule,
+      "register-for-graduation": renderGraduationRegistration,
+      "make-payments": renderMakePayments,
+      "upload-payment-receipts": renderPaymentReceipts
+    };
+    return renderers[route] ? renderers[route]() : renderPlaceholder(route, meta);
+  }
 
-    els.pageOutlet.innerHTML = renderPlaceholder(route, meta);
+  function renderPageSkeleton(pageTitle) {
+    return `
+      <div class="page-skeleton" aria-label="Loading ${escapeHtml(pageTitle)}" aria-busy="true">
+        <span class="skeleton-line skeleton-line--wide"></span>
+        <div class="skeleton-grid">
+          <span class="skeleton-card"></span>
+          <span class="skeleton-card"></span>
+          <span class="skeleton-card"></span>
+        </div>
+        <span class="skeleton-block"></span>
+      </div>
+    `;
   }
 
   function getPageTitle(route, meta) {
@@ -842,6 +1295,16 @@
     }
     if (route === "payment-status") {
       return "Payment Status";
+    }
+    const titleOverrides = {
+      "assignment-schedules": "Assignment Schedule",
+      "view-class-details": "Class Schedule",
+      "register-for-graduation": "Graduation Registration",
+      "make-payments": "Make Payments",
+      "upload-payment-receipts": "Upload Payment Receipts"
+    };
+    if (titleOverrides[route]) {
+      return titleOverrides[route];
     }
     return meta.title;
   }
@@ -856,7 +1319,9 @@
       return;
     }
 
-    const parent = meta.groupTitle ? `<li>${escapeHtml(meta.groupTitle)}</li>` : "";
+    const parent = meta.groupTitle && meta.groupTitle !== pageTitle
+      ? `<li>${escapeHtml(meta.groupTitle)}</li>`
+      : "";
     els.breadcrumb.innerHTML = `
       <ol>
         <li><button type="button" data-route="home">Home</button></li>
@@ -964,7 +1429,7 @@
   function renderScheduleItem(item) {
     return `
       <li class="schedule-item">
-        <div class="date-tile" aria-hidden="true">
+        <div class="date-tile schedule-date" aria-hidden="true">
           <span>${escapeHtml(item.month)}</span>
           <strong>${escapeHtml(item.day)}</strong>
         </div>
@@ -1045,7 +1510,7 @@
                 <p>${escapeHtml(student.registrationNumber)}</p>
               </div>
               <div class="profile-emblem">
-                <img src="ICBT.png" alt="ICBT Campus emblem">
+                <img src="assets/brand/ICBT.png" alt="ICBT Campus emblem">
               </div>
             </div>
             <div class="profile-status-row">
@@ -1250,6 +1715,719 @@
     `;
   }
 
+  function renderAssignmentSchedule() {
+    const headers = ["Module", "Assignment", "Issue Date", "Submission Date", "View", "Download"];
+    const rows = assignmentData.map((assignment) => [
+      `<strong class="table-primary">${escapeHtml(assignment.module)}</strong>`,
+      escapeHtml(assignment.assignment),
+      escapeHtml(assignment.issueDate),
+      escapeHtml(assignment.submissionDate),
+      compactAction("eye", "View", `data-assignment-view="${escapeHtml(assignment.id)}"`),
+      compactAction("download", "Download", `data-assignment-download="${escapeHtml(assignment.id)}"`)
+    ]);
+
+    return `
+      <div class="service-page assignment-page">
+        <section class="data-section" aria-labelledby="assignmentTableTitle">
+          <div class="section-title">
+            <div>
+              <h2 id="assignmentTableTitle">Current Assignments</h2>
+              <p>Issue and submission dates for your active Foundation programme coursework.</p>
+            </div>
+            <span class="result-count">${icon("fileCheck")} 4 assignments found</span>
+          </div>
+          ${renderTable(headers, rows)}
+        </section>
+      </div>
+    `;
+  }
+
+  function renderAssignmentSubmissions() {
+    const headers = ["Module", "Assignment", "Issue Date", "Submission Date", "Status", "Submission", "View"];
+    const rows = assignmentData.map((assignment) => [
+      `<strong class="table-primary">${escapeHtml(assignment.module)}</strong>`,
+      escapeHtml(assignment.assignment),
+      escapeHtml(assignment.issueDate),
+      escapeHtml(assignment.submissionDate),
+      statusPill(assignment.status, assignment.status === "Awaiting Review" ? "warning" : "success"),
+      escapeHtml(assignment.submission),
+      compactAction("eye", "View", `data-submission-view="${escapeHtml(assignment.id)}"`)
+    ]);
+
+    return `
+      <div class="service-page assignment-page">
+        <section class="data-section" aria-labelledby="submissionTableTitle">
+          <div class="section-title">
+            <div>
+              <h2 id="submissionTableTitle">Submission Records</h2>
+              <p>Review upload and presentation status for your current assignments.</p>
+            </div>
+            <span class="result-count">${icon("check")} 4 records</span>
+          </div>
+          ${renderTable(headers, rows)}
+        </section>
+      </div>
+    `;
+  }
+
+  function compactAction(iconName, label, attributes, options = {}) {
+    return `
+      <button type="button" class="compact-action${options.danger ? " compact-action--danger" : ""}" ${attributes} ${options.disabled ? "disabled" : ""}>
+        ${icon(iconName)}<span>${escapeHtml(label)}</span>
+      </button>
+    `;
+  }
+
+  function statusPill(label, variant = "info") {
+    const className = variant === "success"
+      ? "status-success"
+      : variant === "warning"
+        ? "status-warning"
+        : variant === "error"
+          ? "status-error"
+          : "";
+    return `<span class="status-pill ${className}">${escapeHtml(label)}</span>`;
+  }
+
+  function renderClassSchedule() {
+    return `
+      <div class="service-page schedule-page">
+        <section class="schedule-source" aria-label="Schedule source">
+          <div class="segmented-control" role="group" aria-label="Choose schedule source">
+            <button type="button" data-schedule-source="daily" aria-pressed="${state.scheduleSource === "daily"}">Daily Schedule</button>
+            <button type="button" data-schedule-source="uploaded" aria-pressed="${state.scheduleSource === "uploaded"}">Uploaded Schedule</button>
+          </div>
+        </section>
+        ${state.scheduleSource === "daily" ? renderDailyCalendar() : renderUploadedSchedules()}
+      </div>
+    `;
+  }
+
+  function renderDailyCalendar() {
+    return `
+      <section class="calendar-panel" aria-labelledby="calendarHeading">
+        <div class="calendar-toolbar">
+          <div class="calendar-navigation">
+            <button type="button" class="icon-button" data-calendar-nav="previous" data-tooltip="Previous" aria-label="Previous ${escapeHtml(state.calendarView)}">
+              ${icon("arrowLeft")}
+            </button>
+            <button type="button" class="soft-button calendar-today" data-calendar-nav="today">Today</button>
+            <button type="button" class="icon-button" data-calendar-nav="next" data-tooltip="Next" aria-label="Next ${escapeHtml(state.calendarView)}">
+              ${icon("arrowRight")}
+            </button>
+          </div>
+          <h2 id="calendarHeading">${escapeHtml(getCalendarHeading())}</h2>
+          <div class="segmented-control segmented-control--compact" role="group" aria-label="Calendar view">
+            ${["month", "week", "day"].map((view) => `
+              <button type="button" data-calendar-view="${view}" aria-pressed="${state.calendarView === view}">${capitalize(view)}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="calendar-content">
+          ${state.calendarView === "month" ? renderMonthView() : state.calendarView === "week" ? renderWeekView() : renderDayView()}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderUploadedSchedules() {
+    return `
+      <section class="uploaded-schedule-panel" aria-labelledby="uploadedScheduleTitle">
+        <div class="section-title">
+          <div>
+            <h2 id="uploadedScheduleTitle">Published Timetables</h2>
+            <p>Official programme documents shared by the academic office.</p>
+          </div>
+        </div>
+        <div class="document-grid">
+          ${uploadedSchedules.map((documentItem) => `
+            <article class="document-card">
+              <span class="document-icon">${icon("file")}</span>
+              <div>
+                <h3>${escapeHtml(documentItem.title)}</h3>
+                <p>Published ${escapeHtml(documentItem.published)} <span aria-hidden="true">&middot;</span> ${escapeHtml(documentItem.type)}</p>
+              </div>
+              <div class="card-actions">
+                ${compactAction("eye", "View", `data-document-view="${escapeHtml(documentItem.id)}"`)}
+                ${compactAction("download", "Download", `data-document-download="${escapeHtml(documentItem.id)}"`)}
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderMonthView() {
+    const year = state.calendarDate.getFullYear();
+    const month = state.calendarDate.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const gridStart = new Date(year, month, 1 - firstDay.getDay());
+    const cells = Array.from({ length: 42 }, (_, index) => addDays(gridStart, index));
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const monthEvents = classScheduleData.filter((eventItem) => {
+      const eventDate = parseLocalDate(eventItem.date);
+      return eventDate.getFullYear() === year && eventDate.getMonth() === month;
+    });
+
+    return `
+      <div class="month-calendar" aria-label="Month calendar for ${escapeHtml(getCalendarHeading())}">
+        <div class="month-calendar__weekdays" aria-hidden="true">
+          ${weekdays.map((day) => `<span>${escapeHtml(day.slice(0, 3))}</span>`).join("")}
+        </div>
+        <div class="month-calendar__grid">
+          ${cells.map((date) => renderMonthCell(date, month)).join("")}
+        </div>
+      </div>
+      <div class="month-agenda" aria-label="Schedule agenda">
+        ${monthEvents.length ? groupEventsByDate(monthEvents).map(([date, events]) => renderAgendaDay(date, events)).join("") : renderCalendarEmpty()}
+      </div>
+    `;
+  }
+
+  function renderMonthCell(date, activeMonth) {
+    const dateKey = toIsoDate(date);
+    const events = eventsForDate(dateKey);
+    const classes = ["month-cell"];
+    if (date.getMonth() !== activeMonth) classes.push("is-outside");
+    if (dateKey === toIsoDate(new Date())) classes.push("is-today");
+    return `
+      <div class="${classes.join(" ")}">
+        <time datetime="${dateKey}">${date.getDate()}</time>
+        <div class="month-cell__events">
+          ${events.slice(0, 2).map(renderCalendarEventButton).join("")}
+          ${events.length > 2 ? `<button type="button" class="more-events" data-calendar-date="${dateKey}">+${events.length - 2} more</button>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderWeekView() {
+    const start = startOfWeek(state.calendarDate);
+    const days = Array.from({ length: 7 }, (_, index) => addDays(start, index));
+    return `
+      <div class="week-calendar" aria-label="Week schedule">
+        ${days.map((date) => {
+          const dateKey = toIsoDate(date);
+          const events = eventsForDate(dateKey);
+          return `
+            <section class="week-day${dateKey === toIsoDate(new Date()) ? " is-today" : ""}">
+              <header><span>${formatDate(date, { weekday: "short" })}</span><strong>${date.getDate()}</strong></header>
+              <div>${events.length ? events.map(renderWeekEvent).join("") : '<p class="calendar-no-events">No sessions</p>'}</div>
+            </section>
+          `;
+        }).join("")}
+      </div>
+      <div class="week-agenda">
+        ${days.filter((date) => eventsForDate(toIsoDate(date)).length).map((date) => renderAgendaDay(toIsoDate(date), eventsForDate(toIsoDate(date)))).join("") || renderCalendarEmpty()}
+      </div>
+    `;
+  }
+
+  function renderDayView() {
+    const sessions = [
+      { id: "day-english", time: "09:00", title: "Academic English and Study Skills", location: "Lecture Hall B", lecturer: "Academic Team", delivery: "On campus" },
+      { id: "day-computing", time: "11:30", title: "Foundation Computing Lab", location: "Computing Lab 2", lecturer: "Academic Team", delivery: "Practical lab" },
+      { id: "day-mathematics", time: "14:00", title: "Mathematics Tutorial", location: "Room C302", lecturer: "Academic Team", delivery: "On campus" }
+    ];
+    return `
+      <div class="day-schedule">
+        <div class="day-schedule__date">
+          <span>${formatDate(state.calendarDate, { weekday: "long" })}</span>
+          <strong>${formatDate(state.calendarDate, { day: "numeric", month: "long", year: "numeric" })}</strong>
+        </div>
+        <ol class="day-session-list">
+          ${sessions.map((session) => `
+            <li>
+              <time>${escapeHtml(session.time)}</time>
+              <div>
+                <h3>${escapeHtml(session.title)}</h3>
+                <p>${icon("mapPin")} ${escapeHtml(session.location)}</p>
+                <p>${escapeHtml(session.lecturer)} <span aria-hidden="true">&middot;</span> ${escapeHtml(session.delivery)}</p>
+              </div>
+            </li>
+          `).join("")}
+        </ol>
+      </div>
+    `;
+  }
+
+  function renderCalendarEventButton(eventItem) {
+    return `<button type="button" class="calendar-event" data-calendar-event="${escapeHtml(eventItem.id)}"><span>${escapeHtml(eventItem.time.split("-")[0])}</span>${escapeHtml(eventItem.title)}</button>`;
+  }
+
+  function renderWeekEvent(eventItem) {
+    return `<button type="button" class="week-event" data-calendar-event="${escapeHtml(eventItem.id)}"><time>${escapeHtml(eventItem.time)}</time><span>${escapeHtml(eventItem.title)}</span><small>${escapeHtml(eventItem.location)}</small></button>`;
+  }
+
+  function renderAgendaDay(date, events) {
+    const localDate = parseLocalDate(date);
+    return `
+      <section class="agenda-day">
+        <header><span>${formatDate(localDate, { weekday: "long" })}</span><strong>${formatDate(localDate, { day: "numeric", month: "long" })}</strong></header>
+        <div>${events.map((eventItem) => `
+          <button type="button" class="agenda-event" data-calendar-event="${escapeHtml(eventItem.id)}">
+            <time>${escapeHtml(eventItem.time)}</time>
+            <span><strong>${escapeHtml(eventItem.title)}</strong><small>${escapeHtml(eventItem.location)}</small></span>
+            ${icon("arrowRight")}
+          </button>
+        `).join("")}</div>
+      </section>
+    `;
+  }
+
+  function renderCalendarEmpty() {
+    return `<div class="calendar-empty">${icon("calendar")}<p>No classes are scheduled for this period.</p></div>`;
+  }
+
+  function eventsForDate(date) {
+    return classScheduleData.filter((eventItem) => eventItem.date === date);
+  }
+
+  function groupEventsByDate(events) {
+    const groups = new Map();
+    events.forEach((eventItem) => {
+      if (!groups.has(eventItem.date)) groups.set(eventItem.date, []);
+      groups.get(eventItem.date).push(eventItem);
+    });
+    return Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b));
+  }
+
+  function getCalendarHeading() {
+    if (state.calendarView === "month") {
+      return formatDate(state.calendarDate, { month: "long", year: "numeric" });
+    }
+    if (state.calendarView === "week") {
+      const start = startOfWeek(state.calendarDate);
+      const end = addDays(start, 6);
+      return `${formatDate(start, { day: "numeric", month: "short" })} - ${formatDate(end, { day: "numeric", month: "short", year: "numeric" })}`;
+    }
+    return formatDate(state.calendarDate, { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function parseLocalDate(value) {
+    const [year, month, day] = String(value).split("-").map(Number);
+    return new Date(year, month - 1, day);
+  }
+
+  function toIsoDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function addDays(date, amount) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + amount);
+  }
+
+  function startOfWeek(date) {
+    return addDays(date, -date.getDay());
+  }
+
+  function formatDate(date, options) {
+    return new Intl.DateTimeFormat("en-GB", options).format(date);
+  }
+
+  function capitalize(value) {
+    return value.charAt(0).toUpperCase() + value.slice(1);
+  }
+
+  function renderLibraryMembership() {
+    const summary = [
+      ["Membership Status", statusPill(libraryMembership.status, "success")],
+      ["Membership Number", escapeHtml(libraryMembership.number)],
+      ["Start Date", escapeHtml(libraryMembership.startDate)],
+      ["Expiry Date", escapeHtml(libraryMembership.expiryDate)],
+      ["Borrowing Limit", escapeHtml(libraryMembership.borrowingLimit)],
+      ["Books Currently Borrowed", escapeHtml(libraryMembership.borrowed)],
+      ["Outstanding Library Fines", `<strong class="success-text">${escapeHtml(libraryMembership.fines)}</strong>`]
+    ];
+
+    const headers = ["Book", "Due Date", "Status", "Actions"];
+    const rows = libraryMembership.loans.map((loan) => [
+      `<strong class="table-primary">${escapeHtml(loan.title)}</strong>`,
+      escapeHtml(loan.dueDate),
+      statusPill(loan.status),
+      `<div class="table-actions">${compactAction("eye", "Details", `data-loan-view="${escapeHtml(loan.id)}"`)}${compactAction("refresh", "Renew", `data-loan-renew="${escapeHtml(loan.id)}"`)}</div>`
+    ]);
+
+    return `
+      <div class="service-page membership-page">
+        <section class="membership-overview" aria-labelledby="membershipOverviewTitle">
+          <div class="section-title">
+            <div>
+              <h2 id="membershipOverviewTitle">Membership Overview</h2>
+              <p>Your current ICBT library borrowing access.</p>
+            </div>
+            <span class="membership-mark">${icon("book")}</span>
+          </div>
+          <dl class="metric-list">
+            ${summary.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}
+          </dl>
+        </section>
+
+        <section class="data-section" aria-labelledby="currentLoansTitle">
+          <div class="section-title">
+            <div>
+              <h2 id="currentLoansTitle">Current Loans</h2>
+              <p>Books currently issued against your membership.</p>
+            </div>
+          </div>
+          ${renderTable(headers, rows)}
+        </section>
+
+        <aside class="guidance-panel" aria-labelledby="libraryGuidanceTitle">
+          <span>${icon("info")}</span>
+          <div>
+            <h2 id="libraryGuidanceTitle">Borrowing guidance</h2>
+            <p>Standard loans are issued for 14 days. Eligible books may be renewed once before the due date when no hold exists. Return books to the Colombo campus library desk or the signed return point during library hours.</p>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderReserveLibraryBooks() {
+    return `
+      <div class="service-page library-search-page">
+        <section class="filter-panel" aria-labelledby="bookSearchTitle">
+          <div class="section-title">
+            <div>
+              <h2 id="bookSearchTitle">Search the Catalogue</h2>
+              <p>Find reservable books using one or more catalogue fields.</p>
+            </div>
+          </div>
+          <form id="bookSearchForm" class="filter-grid">
+            <div class="field-group">
+              <label for="bookTitleFilter">Title</label>
+              <input id="bookTitleFilter" name="title" type="search" value="${escapeHtml(state.bookFilters.title)}" placeholder="Book title">
+            </div>
+            <div class="field-group">
+              <label for="bookAuthorFilter">Author</label>
+              <input id="bookAuthorFilter" name="author" type="search" value="${escapeHtml(state.bookFilters.author)}" placeholder="Author name">
+            </div>
+            <div class="field-group">
+              <label for="bookIsbnFilter">ISBN</label>
+              <input id="bookIsbnFilter" name="isbn" type="search" inputmode="numeric" value="${escapeHtml(state.bookFilters.isbn)}" placeholder="13-digit ISBN">
+            </div>
+            <div class="field-group">
+              <label for="bookSubjectFilter">Subject</label>
+              <select id="bookSubjectFilter" name="subject">
+                ${librarySubjects.map((subject) => `<option value="${escapeHtml(subject)}" ${state.bookFilters.subject === subject ? "selected" : ""}>${escapeHtml(subject)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="submit" class="primary-button">${icon("search")} Search</button>
+              <button type="button" class="secondary-button" data-clear-book-filters>Clear filters</button>
+            </div>
+          </form>
+        </section>
+        <section class="library-results" aria-labelledby="libraryResultsTitle">
+          ${renderBookResults()}
+        </section>
+      </div>
+    `;
+  }
+
+  function renderBookResults() {
+    const filtered = getFilteredBooks();
+    return `
+      <div class="section-title">
+        <div>
+          <h2 id="libraryResultsTitle">Available Titles</h2>
+          <p>${filtered.length} ${filtered.length === 1 ? "book" : "books"} match the current filters.</p>
+        </div>
+      </div>
+      ${filtered.length ? `
+        <div class="book-grid">
+          ${filtered.map(renderBookCard).join("")}
+        </div>
+      ` : `
+        <div class="compact-empty">${icon("search")}<h3>No matching books</h3><p>Adjust or clear the catalogue filters to see more titles.</p></div>
+      `}
+    `;
+  }
+
+  function renderBookCard(bookItem) {
+    return `
+      <article class="book-card">
+        <div class="book-cover" aria-hidden="true"><span>${escapeHtml(getBookInitials(bookItem.title))}</span><small>ICBT Library</small></div>
+        <div class="book-card__body">
+          <div>
+            <span class="subject-label">${escapeHtml(bookItem.subject)}</span>
+            <h3>${escapeHtml(bookItem.title)}</h3>
+            <p>${escapeHtml(bookItem.author)}</p>
+          </div>
+          <dl>
+            <div><dt>ISBN</dt><dd>${escapeHtml(bookItem.isbn)}</dd></div>
+            <div><dt>Available</dt><dd>${bookItem.available ? `${bookItem.available} ${bookItem.available === 1 ? "copy" : "copies"}` : "No copies"}</dd></div>
+          </dl>
+          <div class="book-card__actions">
+            ${bookItem.available
+              ? `<button type="button" class="primary-button" data-book-reserve="${escapeHtml(bookItem.id)}">${icon("bookmark")} Reserve</button>`
+              : `<button type="button" class="secondary-button" disabled>Unavailable</button><button type="button" class="text-button" data-book-waitlist="${escapeHtml(bookItem.id)}">Join waitlist</button>`}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function getFilteredBooks() {
+    const title = state.bookFilters.title.trim().toLowerCase();
+    const author = state.bookFilters.author.trim().toLowerCase();
+    const isbn = state.bookFilters.isbn.trim().toLowerCase();
+    return libraryBooks.filter((bookItem) => {
+      const subjectMatches = state.bookFilters.subject === "All Subjects" || bookItem.subject === state.bookFilters.subject;
+      return bookItem.title.toLowerCase().includes(title)
+        && bookItem.author.toLowerCase().includes(author)
+        && bookItem.isbn.toLowerCase().includes(isbn)
+        && subjectMatches;
+    });
+  }
+
+  function getBookInitials(title) {
+    return title.split(/\s+/).filter((word) => word.length > 2).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+  }
+
+  function renderGraduationSchedule() {
+    return `
+      <div class="service-page graduation-page">
+        <div class="graduation-event-list">
+          ${graduationEvents.map(renderGraduationEvent).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderGraduationEvent(eventItem) {
+    const isExpanded = state.expandedGraduationEvents.has(eventItem.id);
+    return `
+      <article class="graduation-event">
+        <div class="graduation-date" aria-hidden="true">
+          <span>${formatDate(parseLocalDate(eventItem.date), { month: "short" })}</span>
+          <strong>${formatDate(parseLocalDate(eventItem.date), { day: "2-digit" })}</strong>
+          <small>2026</small>
+        </div>
+        <div class="graduation-event__content">
+          <h2>${escapeHtml(eventItem.title)}</h2>
+          <div class="event-metadata">
+            <span>${icon("calendar")} ${escapeHtml(eventItem.date)}</span>
+            <span>${icon("clock")} ${escapeHtml(eventItem.time)}</span>
+            <span>${icon("mapPin")} ${escapeHtml(eventItem.location)}</span>
+            <span>${icon("graduation")} ${eventItem.programmes.length} programmes</span>
+          </div>
+          <button type="button" class="programme-toggle" data-graduation-toggle="${escapeHtml(eventItem.id)}" aria-expanded="${isExpanded}">
+            ${isExpanded ? "Hide" : "View"} eligible programmes ${icon("chevronDown")}
+          </button>
+          <div class="programme-list${isExpanded ? " is-open" : ""}" ${isExpanded ? "" : "hidden"}>
+            <ul>${eventItem.programmes.map((programme) => `<li>${icon("check")}<span>${escapeHtml(programme)}</span></li>`).join("")}</ul>
+          </div>
+          <div class="card-actions graduation-actions">
+            <button type="button" class="secondary-button" data-graduation-calendar="${escapeHtml(eventItem.id)}">${icon("calendarPlus")} Add to Calendar</button>
+            <button type="button" class="primary-button" data-graduation-view="${escapeHtml(eventItem.id)}">${icon("eye")} View Details</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGraduationRegistration() {
+    const eligibility = [
+      ["Student ID", student.registrationNumber, "info"],
+      ["Name", student.displayName, "info"],
+      ["Student Status", "Active", "success"],
+      ["Course Completion", "In Progress", "warning"],
+      ["Graduation Eligibility", "Not Yet Eligible", "warning"],
+      ["Payments", "Clear", "success"],
+      ["Penalties", "No Active Penalties", "success"],
+      ["Library Books", "Returned", "success"]
+    ];
+    const requirements = [
+      ["Complete programme requirements", false],
+      ["Settle outstanding payments", true],
+      ["Return library resources", true],
+      ["Confirm personal details", true]
+    ];
+
+    return `
+      <div class="service-page graduation-registration-page">
+        <section class="eligibility-card" aria-labelledby="eligibilityTitle">
+          <div class="section-title"><div><h2 id="eligibilityTitle">Eligibility Summary</h2><p>Your current graduation-readiness record.</p></div></div>
+          <dl class="eligibility-grid">
+            ${eligibility.map(([label, value, variant]) => `<div><dt>${escapeHtml(label)}</dt><dd>${variant === "info" ? escapeHtml(value) : statusPill(value, variant)}</dd></div>`).join("")}
+          </dl>
+        </section>
+        <aside class="status-message status-message--warning" aria-labelledby="registrationStatusTitle">
+          <span>${icon("info")}</span>
+          <div><h2 id="registrationStatusTitle">Registration is not currently available</h2><p>Graduation registration will become available once your programme completion status has been confirmed.</p></div>
+        </aside>
+        <section class="requirements-card" aria-labelledby="requirementsTitle">
+          <div class="section-title"><div><h2 id="requirementsTitle">Registration Requirements</h2><p>Complete all requirements before registration opens.</p></div></div>
+          <ul class="requirements-list">
+            ${requirements.map(([label, complete]) => `<li class="${complete ? "is-complete" : "is-pending"}"><span>${icon(complete ? "check" : "clock")}</span><strong>${escapeHtml(label)}</strong><small>${complete ? "Completed" : "Pending"}</small></li>`).join("")}
+          </ul>
+          <div class="requirements-actions">
+            <button type="button" class="secondary-button" data-route="profile">${icon("user")} Review Profile Details</button>
+            <button type="button" class="primary-button" disabled>${icon("lock")} Registration Unavailable</button>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function renderMakePayments() {
+    const selected = getPaymentSelection();
+    const penaltyHeaders = ["Added Date", "Extra Penalty Date", "Amount", "Action"];
+    const penaltyRows = paymentWorkflowData.penalties.map((penalty) => [
+      escapeHtml(penalty.added),
+      escapeHtml(penalty.extra),
+      `<span class="penalty-amount">${escapeHtml(penalty.amount)}</span>`,
+      compactAction("creditCard", "Pay", `data-workflow-penalty="${escapeHtml(penalty.id)}"`)
+    ]);
+
+    return `
+      <div class="service-page make-payment-page">
+        <section class="payment-summary-grid" aria-label="Payment summary">
+          ${renderPaymentCard("Course Fee", paymentData.courseFee, "Total programme fee")}
+          ${renderPaymentCard("Amount Paid", paymentData.amountPaid, "Received by ICBT")}
+          ${renderPaymentCard("Outstanding", paymentData.outstanding, "Current balance")}
+          ${renderPaymentCard("University Fee", paymentData.universityFee, "Awarding body fee")}
+          ${renderPaymentCard("University Fee Paid", paymentData.paidUniversityFee, "Settled in full")}
+          ${renderPaymentCard("University Fee Outstanding", paymentData.universityOutstanding, "No pending balance")}
+        </section>
+
+        <section class="due-payment-card" aria-labelledby="currentDueTitle">
+          <div><span class="due-payment-icon">${icon("calendar")}</span><div><p>Current due payment</p><h2 id="currentDueTitle">Course Fee Instalment</h2></div></div>
+          <dl><div><dt>Due Date</dt><dd>2026-08-25</dd></div><div><dt>Amount</dt><dd>LKR 30,000.00</dd></div><div><dt>Status</dt><dd>${statusPill("Due", "warning")}</dd></div></dl>
+        </section>
+
+        <div class="payment-workflow-grid">
+          <section class="payment-workflow" aria-labelledby="paymentOptionsTitle">
+            <div class="section-title"><div><h2 id="paymentOptionsTitle">Payment Options</h2><p>Choose how you would like to handle the outstanding balance.</p></div></div>
+            <div class="choice-grid" role="group" aria-label="Payment option">
+              ${renderPaymentChoice("full", "Pay Full Outstanding Amount", "LKR 30,000.00", "creditCard")}
+              ${renderPaymentChoice("part", "Make a Part Payment", "LKR 1,000.00 minimum", "wallet")}
+              ${renderPaymentChoice("plan", "View Payment Plan", "Three monthly instalments", "calendar")}
+            </div>
+            <div id="paymentOptionDetails" class="payment-option-details">${renderPaymentOptionDetails()}</div>
+
+            <fieldset class="payment-methods">
+              <legend>Payment Method</legend>
+              <div class="method-grid">
+                ${renderPaymentMethod("online", "Online Payment Gateway")}
+                ${renderPaymentMethod("bank", "Bank Transfer")}
+                ${renderPaymentMethod("counter", "Pay at ICBT Counter")}
+              </div>
+              <p id="paymentMethodHelp" class="method-help">${escapeHtml(getPaymentMethodHelp())}</p>
+            </fieldset>
+          </section>
+
+          <aside class="payment-review" aria-labelledby="paymentReviewTitle">
+            <div class="section-title"><div><h2 id="paymentReviewTitle">Review Payment</h2><p>Confirm this demonstration request.</p></div></div>
+            <dl class="review-summary">
+              <div><dt>Selected item</dt><dd id="reviewSelectedItem">${escapeHtml(selected.item)}</dd></div>
+              <div><dt>Amount</dt><dd id="reviewAmount">${escapeHtml(selected.amount)}</dd></div>
+              <div><dt>Method</dt><dd id="reviewMethod">${escapeHtml(getPaymentMethodLabel())}</dd></div>
+            </dl>
+            <label class="terms-row" for="paymentTerms"><input id="paymentTerms" type="checkbox"><span>I understand this is a front-end demonstration and no real payment will be processed.</span></label>
+            <p id="paymentReviewError" class="field-error" role="alert" hidden></p>
+            <button type="button" class="primary-button payment-confirm" data-confirm-workflow-payment>${icon("lock")} Confirm Payment</button>
+          </aside>
+        </div>
+
+        <section class="data-section penalty-section" aria-labelledby="workflowPenaltiesTitle">
+          <div class="section-title"><div><h2 id="workflowPenaltiesTitle">Penalty Items</h2><p>Fictional late-payment items available for separate mock payment.</p></div><span class="status-pill status-warning">4 items</span></div>
+          ${renderTable(penaltyHeaders, penaltyRows)}
+        </section>
+      </div>
+    `;
+  }
+
+  function renderPaymentChoice(value, title, detail, iconName) {
+    const selected = state.paymentOption === value;
+    return `
+      <button type="button" class="choice-card" data-payment-option="${value}" aria-pressed="${selected}">
+        <span>${icon(iconName)}</span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)}</small>
+      </button>
+    `;
+  }
+
+  function renderPaymentOptionDetails() {
+    if (state.paymentOption === "part") {
+      return `
+        <div class="part-payment-field field-group">
+          <label for="partPaymentAmount">Part-payment amount (LKR)</label>
+          <input id="partPaymentAmount" type="number" min="1000" max="30000" step="100" inputmode="decimal" value="${escapeHtml(state.partPaymentAmount)}" placeholder="Enter 1,000 to 30,000" aria-describedby="partPaymentHelp partPaymentError">
+          <p id="partPaymentHelp" class="field-help">Enter an amount from LKR 1,000.00 to LKR 30,000.00.</p>
+          <p id="partPaymentError" class="field-error" role="alert" hidden></p>
+        </div>
+      `;
+    }
+    if (state.paymentOption === "plan") {
+      return `
+        <div class="instalment-list" aria-label="Three-part payment plan">
+          ${paymentWorkflowData.plan.map((instalment, index) => `<div><span>${index + 1}</span><div><strong>${escapeHtml(instalment.date)}</strong><small>Planned instalment</small></div><b>${escapeHtml(instalment.amount)}</b></div>`).join("")}
+        </div>
+      `;
+    }
+    return `<div class="option-note">${icon("info")}<p>The full outstanding course-fee balance will be selected for this mock payment.</p><strong>LKR 30,000.00</strong></div>`;
+  }
+
+  function renderPaymentMethod(value, label) {
+    return `<label class="method-option"><input type="radio" name="paymentMethod" value="${value}" ${state.paymentMethod === value ? "checked" : ""}><span>${escapeHtml(label)}</span></label>`;
+  }
+
+  function getPaymentMethodLabel() {
+    return { online: "Online Payment Gateway", bank: "Bank Transfer", counter: "Pay at ICBT Counter" }[state.paymentMethod];
+  }
+
+  function getPaymentMethodHelp() {
+    if (state.paymentMethod === "online") return "You will be redirected to the secure payment provider in the live system.";
+    if (state.paymentMethod === "bank") return "The live system would provide verified bank-transfer instructions and a receipt-upload step.";
+    return "The live system would issue a counter-payment reference for use at ICBT Campus.";
+  }
+
+  function getPaymentSelection() {
+    if (state.paymentOption === "part") {
+      const amount = Number(state.partPaymentAmount);
+      return { item: "Part payment", amount: amount ? formatLkr(amount) : "Enter an amount" };
+    }
+    if (state.paymentOption === "plan") return { item: "Payment plan - first instalment", amount: "LKR 10,000.00" };
+    return { item: "Full outstanding amount", amount: "LKR 30,000.00" };
+  }
+
+  function formatLkr(value) {
+    return `LKR ${Number(value).toLocaleString("en-LK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+
+  function renderPaymentReceipts() {
+    const headers = ["Receipt Number", "Payment Date", "Amount", "Status", "View", "Delete"];
+    const rows = paymentReceipts.map((receipt) => [
+      `<strong class="table-primary">${escapeHtml(receipt.id)}</strong>`,
+      escapeHtml(receipt.date),
+      escapeHtml(receipt.amount),
+      statusPill(receipt.status, receipt.status === "Approved" ? "success" : "warning"),
+      compactAction("eye", "View", `data-receipt-view="${escapeHtml(receipt.id)}"`),
+      compactAction("trash", "Delete", `data-receipt-delete="${escapeHtml(receipt.id)}"`, { danger: true })
+    ]);
+
+    return `
+      <div class="service-page receipt-page">
+        <aside class="guidance-panel receipt-notice" aria-labelledby="receiptNoticeTitle">
+          <span>${icon("info")}</span><div><h2 id="receiptNoticeTitle">Before you upload</h2><p>Upload receipts only for direct bank deposits, bank transfers, or draft payments. Receipts for payments completed through the ICBT payment counter or online student portal do not need to be uploaded.</p></div>
+        </aside>
+        <section class="data-section" aria-labelledby="receiptRecordsTitle">
+          <div class="section-title">
+            <div><h2 id="receiptRecordsTitle">Receipt Records</h2><p>Direct-payment receipts submitted for finance review.</p></div>
+            <button type="button" class="primary-button" data-add-receipt>${icon("plus")} Add New Receipt</button>
+          </div>
+          ${renderTable(headers, rows)}
+        </section>
+      </div>
+    `;
+  }
+
   function renderPlaceholder(route, meta) {
     const content = placeholderMessages[route] || {
       message: `${meta.title} information will appear here when it is available.`,
@@ -1284,6 +2462,282 @@
         </aside>
       </div>
     `;
+  }
+
+  function openAssignmentDetails(assignmentId, includeSubmission) {
+    const assignment = assignmentData.find((item) => item.id === assignmentId);
+    if (!assignment) return;
+    openModal({
+      title: includeSubmission ? "Submission details" : "Assignment details",
+      content: `
+        <div class="modal-summary">
+          <div><span>Module</span><strong>${escapeHtml(assignment.module)}</strong></div>
+          <div><span>Assignment</span><strong>${escapeHtml(assignment.assignment)}</strong></div>
+          <div><span>Issue date</span><strong>${escapeHtml(assignment.issueDate)}</strong></div>
+          <div><span>Submission date</span><strong>${escapeHtml(assignment.submissionDate)}</strong></div>
+          ${includeSubmission ? `
+            <div><span>Status</span><strong>${escapeHtml(assignment.status)}</strong></div>
+            <div><span>Submission</span><strong>${escapeHtml(assignment.submission)}</strong></div>
+            <div><span>File</span><strong>${escapeHtml(assignment.fileName)}</strong></div>
+            <div><span>Feedback</span><strong>${escapeHtml(assignment.feedback)}</strong></div>
+          ` : ""}
+        </div>
+        <p>This record contains fictional demonstration information only.</p>
+      `,
+      actions: [{ label: "Close", className: "primary-button", onClick: closeModal }]
+    });
+  }
+
+  function moveCalendar(direction) {
+    if (direction === "today") {
+      state.calendarDate = new Date();
+    } else {
+      const amount = direction === "previous" ? -1 : 1;
+      if (state.calendarView === "month") {
+        state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() + amount, 1);
+      } else if (state.calendarView === "week") {
+        state.calendarDate = addDays(state.calendarDate, amount * 7);
+      } else {
+        state.calendarDate = addDays(state.calendarDate, amount);
+      }
+    }
+    refreshCurrentPage();
+  }
+
+  function openCalendarEvent(eventId) {
+    const eventItem = classScheduleData.find((item) => item.id === eventId);
+    if (!eventItem) return;
+    openModal({
+      title: eventItem.title,
+      content: `
+        <div class="modal-summary">
+          <div><span>Date</span><strong>${escapeHtml(eventItem.date)}</strong></div>
+          <div><span>Time</span><strong>${escapeHtml(eventItem.time)}</strong></div>
+          <div><span>Location</span><strong>${escapeHtml(eventItem.location)}</strong></div>
+          <div><span>Lecturer</span><strong>${escapeHtml(eventItem.lecturer)}</strong></div>
+          <div><span>Delivery</span><strong>${escapeHtml(eventItem.delivery)}</strong></div>
+        </div>
+      `,
+      actions: [{ label: "Close", className: "primary-button", onClick: closeModal }]
+    });
+  }
+
+  function openCalendarDate(date) {
+    const events = eventsForDate(date);
+    openModal({
+      title: `Schedule for ${formatDate(parseLocalDate(date), { day: "numeric", month: "long", year: "numeric" })}`,
+      content: events.length
+        ? `<div class="modal-event-list">${events.map((item) => `<button type="button" data-close-modal><strong>${escapeHtml(item.time)}</strong><span>${escapeHtml(item.title)}</span><small>${escapeHtml(item.location)}</small></button>`).join("")}</div>`
+        : "<p>No classes are scheduled for this date.</p>",
+      actions: [{ label: "Close", className: "primary-button", onClick: closeModal }]
+    });
+  }
+
+  function openScheduleDocument(documentId) {
+    const documentItem = uploadedSchedules.find((item) => item.id === documentId);
+    if (!documentItem) return;
+    openModal({
+      title: documentItem.title,
+      content: `<p>A read-only preview of this ${escapeHtml(documentItem.type)} timetable would appear here in the live system.</p><div class="modal-summary"><div><span>Published</span><strong>${escapeHtml(documentItem.published)}</strong></div><div><span>File type</span><strong>${escapeHtml(documentItem.type)}</strong></div></div>`,
+      actions: [
+        { label: "Close", className: "secondary-button", onClick: closeModal },
+        { label: "Mock download", iconName: "download", className: "primary-button", onClick: () => { closeModal(); showToast("Demonstration download", "The timetable would download in the live system.", "success"); } }
+      ]
+    });
+  }
+
+  function openLoanDetails(loanId) {
+    const loan = libraryMembership.loans.find((item) => item.id === loanId);
+    if (!loan) return;
+    openModal({
+      title: "Loan details",
+      content: `<div class="modal-summary"><div><span>Book</span><strong>${escapeHtml(loan.title)}</strong></div><div><span>Due date</span><strong>${escapeHtml(loan.dueDate)}</strong></div><div><span>Status</span><strong>${escapeHtml(loan.status)}</strong></div><div><span>Renewals used</span><strong>0 of 1</strong></div></div>`,
+      actions: [{ label: "Close", className: "primary-button", onClick: closeModal }]
+    });
+  }
+
+  function openLoanRenewal(loanId) {
+    const loan = libraryMembership.loans.find((item) => item.id === loanId);
+    if (!loan) return;
+    openModal({
+      title: "Renew library loan",
+      content: `<p>Renew <strong>${escapeHtml(loan.title)}</strong> for one additional borrowing period?</p><p>Renewal remains subject to availability and any active reservation.</p>`,
+      actions: [
+        { label: "Cancel", className: "secondary-button", onClick: closeModal },
+        { label: "Confirm renewal", iconName: "refresh", className: "primary-button", onClick: (button) => runMockAction(button, { loadingLabel: "Renewing", onComplete: () => { closeModal(); showToast("Loan renewed", `${loan.title} received a mock renewal.`, "success"); } }) }
+      ]
+    });
+  }
+
+  function openBookReservation(bookId) {
+    const bookItem = libraryBooks.find((item) => item.id === bookId);
+    if (!bookItem || !bookItem.available) return;
+    openModal({
+      title: "Reserve library book",
+      content: `<p>Reserve <strong>${escapeHtml(bookItem.title)}</strong> for collection at ICBT Campus Colombo?</p><div class="modal-summary"><div><span>Author</span><strong>${escapeHtml(bookItem.author)}</strong></div><div><span>Available copies</span><strong>${bookItem.available}</strong></div><div><span>Collection window</span><strong>2 working days</strong></div></div>`,
+      actions: [
+        { label: "Cancel", className: "secondary-button", onClick: closeModal },
+        { label: "Confirm reservation", iconName: "bookmark", className: "primary-button", onClick: (button) => runMockAction(button, { loadingLabel: "Reserving", onComplete: () => { closeModal(); showToast("Book reserved", "A mock reservation confirmation has been created.", "success"); } }) }
+      ]
+    });
+  }
+
+  function openGraduationDetails(eventId) {
+    const eventItem = graduationEvents.find((item) => item.id === eventId);
+    if (!eventItem) return;
+    openModal({
+      title: eventItem.title,
+      content: `<div class="modal-summary"><div><span>Date</span><strong>${escapeHtml(eventItem.date)}</strong></div><div><span>Time</span><strong>${escapeHtml(eventItem.time)}</strong></div><div><span>Venue</span><strong>${escapeHtml(eventItem.location)}</strong></div><div><span>Programmes</span><strong>${eventItem.programmes.length}</strong></div></div><p>Arrival instructions, gown collection details, and guest information would be published after registration opens.</p>`,
+      actions: [
+        { label: "Close", className: "secondary-button", onClick: closeModal },
+        { label: "Add to Calendar", iconName: "calendarPlus", className: "primary-button", onClick: () => { closeModal(); showToast("Calendar event prepared", "A mock ceremony calendar entry has been prepared.", "success"); } }
+      ]
+    });
+  }
+
+  function validatePartPayment(showEmptyError = true) {
+    if (state.paymentOption !== "part") return true;
+    const input = document.getElementById("partPaymentAmount");
+    const error = document.getElementById("partPaymentError");
+    const amount = Number(state.partPaymentAmount);
+    let message = "";
+    if (!state.partPaymentAmount && showEmptyError) message = "Enter a part-payment amount.";
+    else if (state.partPaymentAmount && (!Number.isFinite(amount) || amount <= 0)) message = "Enter a positive payment amount.";
+    else if (state.partPaymentAmount && amount < 1000) message = "The minimum part payment is LKR 1,000.00.";
+    else if (amount > 30000) message = "The amount cannot exceed the LKR 30,000.00 outstanding balance.";
+    if (input) input.setAttribute("aria-invalid", String(Boolean(message)));
+    if (error) {
+      error.textContent = message;
+      error.hidden = !message;
+    }
+    return !message && Boolean(state.partPaymentAmount);
+  }
+
+  function confirmWorkflowPayment() {
+    const reviewError = document.getElementById("paymentReviewError");
+    if (!validatePartPayment(true)) {
+      const input = document.getElementById("partPaymentAmount");
+      if (input) input.focus();
+      return;
+    }
+    const terms = document.getElementById("paymentTerms");
+    if (!terms || !terms.checked) {
+      reviewError.textContent = "Acknowledge the demonstration terms before continuing.";
+      reviewError.hidden = false;
+      terms?.focus();
+      return;
+    }
+    reviewError.hidden = true;
+    const selected = getPaymentSelection();
+    openModal({
+      title: "Confirm demonstration payment",
+      content: `<p>No money will be transferred. Review the selected mock payment before confirming.</p><div class="modal-summary"><div><span>Item</span><strong>${escapeHtml(selected.item)}</strong></div><div><span>Amount</span><strong>${escapeHtml(selected.amount)}</strong></div><div><span>Method</span><strong>${escapeHtml(getPaymentMethodLabel())}</strong></div></div>`,
+      actions: [
+        { label: "Cancel", className: "secondary-button", onClick: closeModal },
+        { label: "Confirm Payment", iconName: "check", className: "primary-button", onClick: (button) => runMockAction(button, { loadingLabel: "Confirming", delay: 650, onComplete: () => showPaymentSuccess(selected) }) }
+      ]
+    });
+  }
+
+  function showPaymentSuccess(selected) {
+    closeModal(false);
+    const reference = `SIS-2026-${Math.floor(100000 + Math.random() * 900000)}`;
+    openModal({
+      title: "Mock payment confirmed",
+      content: `<div class="success-state">${icon("check")}<h3>Demonstration complete</h3><p>No real payment was processed.</p></div><div class="modal-summary"><div><span>Reference</span><strong>${escapeHtml(reference)}</strong></div><div><span>Item</span><strong>${escapeHtml(selected.item)}</strong></div><div><span>Amount</span><strong>${escapeHtml(selected.amount)}</strong></div></div>`,
+      actions: [
+        { label: "Close", className: "secondary-button", onClick: closeModal },
+        { label: "Download mock receipt", iconName: "download", className: "primary-button", onClick: () => showToast("Mock receipt ready", `Receipt ${reference} would download in the live system.`, "success") }
+      ]
+    });
+  }
+
+  function openAddReceiptModal() {
+    openModal({
+      title: "Add New Receipt",
+      content: `
+        <form id="receiptUploadForm" class="modal-form" novalidate>
+          <div class="modal-field"><label for="receiptDate">Payment Date</label><input id="receiptDate" name="date" type="date" max="2026-12-31" required></div>
+          <div class="modal-field"><label for="receiptAmount">Amount (LKR)</label><input id="receiptAmount" name="amount" type="number" min="1" step="0.01" inputmode="decimal" required></div>
+          <div class="modal-field"><label for="receiptMethod">Payment Method</label><select id="receiptMethod" name="method" required><option value="">Select a method</option><option>Direct Bank Deposit</option><option>Bank Transfer</option><option>Bank Draft</option></select></div>
+          <div class="modal-field"><label for="receiptReference">Reference Number</label><input id="receiptReference" name="reference" type="text" maxlength="40" required></div>
+          <div class="modal-field"><label for="receiptFile">Receipt File</label><input id="receiptFile" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><p class="field-help">PDF, JPG, JPEG, or PNG. Maximum file size 5 MB.</p></div>
+          <div class="modal-field"><label for="receiptNotes">Notes</label><textarea id="receiptNotes" name="notes" maxlength="300" placeholder="Optional note for the finance team"></textarea></div>
+          <p id="receiptFormError" class="field-error" role="alert" hidden></p>
+        </form>
+      `,
+      actions: [
+        { label: "Cancel", className: "secondary-button", onClick: closeModal },
+        { label: "Submit Receipt", iconName: "upload", className: "primary-button", onClick: submitReceipt }
+      ],
+      onOpen: () => document.getElementById("receiptDate").focus()
+    });
+  }
+
+  function submitReceipt(button) {
+    const form = document.getElementById("receiptUploadForm");
+    const error = document.getElementById("receiptFormError");
+    const file = form.elements.file.files[0];
+    if (!form.checkValidity()) {
+      error.textContent = "Complete all required receipt fields and select a demonstration file.";
+      error.hidden = false;
+      form.reportValidity();
+      return;
+    }
+    if (file && file.size > 5 * 1024 * 1024) {
+      error.textContent = "The selected file exceeds the 5 MB demonstration limit.";
+      error.hidden = false;
+      form.elements.file.focus();
+      return;
+    }
+    const allowed = ["application/pdf", "image/jpeg", "image/png"];
+    if (file && file.type && !allowed.includes(file.type)) {
+      error.textContent = "Choose a PDF, JPG, JPEG, or PNG file.";
+      error.hidden = false;
+      return;
+    }
+    const data = new FormData(form);
+    runMockAction(button, {
+      loadingLabel: "Submitting",
+      delay: 620,
+      onComplete: () => {
+        paymentReceipts.unshift({
+          id: `RCP-2026-${String(Math.floor(700 + Math.random() * 299)).padStart(5, "0")}`,
+          date: String(data.get("date")),
+          amount: formatLkr(Number(data.get("amount"))),
+          status: "Under Review",
+          method: String(data.get("method")),
+          reference: String(data.get("reference")),
+          notes: String(data.get("notes") || "No notes provided")
+        });
+        closeModal();
+        refreshCurrentPage();
+        showToast("Receipt submitted", "The demonstration receipt is now under review.", "success");
+      }
+    });
+  }
+
+  function openReceiptDetails(receiptId) {
+    const receipt = paymentReceipts.find((item) => item.id === receiptId);
+    if (!receipt) return;
+    openModal({
+      title: "Receipt details",
+      content: `<div class="modal-summary"><div><span>Receipt Number</span><strong>${escapeHtml(receipt.id)}</strong></div><div><span>Payment Date</span><strong>${escapeHtml(receipt.date)}</strong></div><div><span>Amount</span><strong>${escapeHtml(receipt.amount)}</strong></div><div><span>Status</span><strong>${escapeHtml(receipt.status)}</strong></div><div><span>Method</span><strong>${escapeHtml(receipt.method)}</strong></div><div><span>Reference</span><strong>${escapeHtml(receipt.reference)}</strong></div><div><span>Notes</span><strong>${escapeHtml(receipt.notes)}</strong></div></div>`,
+      actions: [{ label: "Close", className: "primary-button", onClick: closeModal }]
+    });
+  }
+
+  function confirmReceiptDelete(receiptId) {
+    const receipt = paymentReceipts.find((item) => item.id === receiptId);
+    if (!receipt) return;
+    openModal({
+      title: "Delete receipt record",
+      content: `<p>Remove <strong>${escapeHtml(receipt.id)}</strong> from this front-end demonstration?</p><p>This action only changes the temporary mock data in the current page session.</p>`,
+      actions: [
+        { label: "Cancel", className: "secondary-button", onClick: closeModal },
+        { label: "Delete Receipt", iconName: "trash", className: "danger-button", onClick: () => { const index = paymentReceipts.findIndex((item) => item.id === receiptId); if (index >= 0) paymentReceipts.splice(index, 1); closeModal(); refreshCurrentPage(); showToast("Receipt deleted", "The demonstration record was removed.", "success"); } }
+      ]
+    });
   }
 
   function handlePaymentAction(button) {

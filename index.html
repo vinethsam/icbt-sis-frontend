@@ -9,29 +9,48 @@
     >
     <meta name="theme-color" content="#0a5599">
     <title>ICBT Student Information System</title>
-    <link rel="icon" type="image/png" href="icbt-logo--80x80.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&display=swap"
-    >
-    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/brand/icbt-logo--80x80.png">
     <script>
-      // Apply saved/preferred theme before first paint to avoid a flash of the wrong theme.
       (function () {
+        var root = document.documentElement;
+        var theme = "light";
+        root.classList.add("is-booting");
         try {
           var stored = localStorage.getItem("icbtSisTheme");
-          var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-          document.documentElement.setAttribute("data-theme", theme);
+          theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         } catch (err) {
-          document.documentElement.setAttribute("data-theme", "light");
+          theme = "light";
         }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
       })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="assets/brand/icbt-logo--80x80.png">
+    <link rel="preload" as="image" href="assets/images/icbt-campus-building.png">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Roboto:wght@400;500;600;700&display=swap"
+    >
+    <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body>
+    <div id="appBoot" class="app-boot" role="status" aria-live="polite">
+      <div class="app-boot__identity">
+        <img
+          class="app-boot__mark"
+          src="assets/brand/icbt-logo--80x80.png"
+          alt=""
+        >
+        <span class="app-boot__label">Student Information System</span>
+      </div>
+      <div class="app-boot__track" aria-hidden="true">
+        <span class="app-boot__progress"></span>
+      </div>
+    </div>
+
     <a class="skip-link" href="#mainContent">Skip to main content</a>
 
     <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
@@ -39,7 +58,7 @@
         <aside class="login-brand-panel" aria-label="ICBT Student Information System overview">
           <div class="login-brand-content">
             <img
-              src="ICBT-No1-for-light-bg-scaled.png"
+              src="assets/brand/ICBT-No1-for-light-bg-scaled.png"
               alt="ICBT Campus, Sri Lanka's number one private university"
               class="brand-logo"
             >
@@ -175,10 +194,10 @@
               <path d="M4 7h16M4 12h16M4 17h16"></path>
             </svg>
           </button>
-          <img src="ICBT.png" alt="ICBT Campus logo" class="header-logo">
+          <img src="assets/brand/ICBT.png" alt="ICBT Campus logo" class="header-logo">
           <div class="header-identity">
             <span class="header-divider" aria-hidden="true"></span>
-            <p class="header-title">Student Information System</p>
+            <p class="header-title">STUDENT INFORMATION SYSTEM</p>
           </div>
         </div>
 
@@ -213,23 +232,6 @@
             </button>
             <div id="notificationDropdown" class="notification-dropdown" hidden></div>
           </div>
-
-          <button
-            id="headerThemeToggle"
-            type="button"
-            class="icon-button theme-toggle"
-            data-tooltip="Dark mode"
-            aria-label="Switch to dark mode"
-            aria-pressed="false"
-          >
-            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.2"></circle>
-              <path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.85 1.85M17.55 17.55l1.85 1.85M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.85-1.85M17.55 6.45l1.85-1.85"></path>
-            </svg>
-            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.5 14.4A8.5 8.5 0 1 1 9.6 3.5a7 7 0 0 0 10.9 10.9Z"></path>
-            </svg>
-          </button>
 
           <button
             id="studentChip"
@@ -278,6 +280,33 @@
             </button>
           </div>
           <nav id="sidebarNav" class="sidebar-nav" aria-label="Portal navigation"></nav>
+          <div class="sidebar-utility">
+            <div class="sidebar-utility__label">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.85 1.85M17.55 17.55l1.85 1.85M2.5 12h2.6M18.9 12h2.6"></path>
+              </svg>
+              <span>
+                <strong>Appearance</strong>
+                <small id="sidebarThemeMode">Light</small>
+              </span>
+            </div>
+            <button
+              id="sidebarThemeToggle"
+              type="button"
+              class="icon-button theme-toggle"
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+            >
+              <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.85 1.85M17.55 17.55l1.85 1.85M2.5 12h2.6M18.9 12h2.6"></path>
+              </svg>
+              <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 14.4A8.5 8.5 0 1 1 9.6 3.5a7 7 0 0 0 10.9 10.9Z"></path>
+              </svg>
+            </button>
+          </div>
         </aside>
 
         <main id="mainContent" class="main-content" tabindex="-1">
