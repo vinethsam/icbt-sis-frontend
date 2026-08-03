@@ -228,7 +228,7 @@
                 <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
                 <path d="M10 21h4"></path>
               </svg>
-              <span class="notification-badge">3</span>
+              <span class="notification-indicator" aria-hidden="true"></span>
             </button>
             <div id="notificationDropdown" class="notification-dropdown" hidden></div>
           </div>
@@ -261,17 +261,17 @@
         </div>
       </header>
 
-      <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+      <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true" hidden></div>
 
       <div class="app-body">
-        <aside id="sidebar" class="sidebar" aria-label="Student services navigation">
+        <aside id="sidebar" class="sidebar" aria-label="Student navigation">
           <div class="sidebar-head">
             <span class="sidebar-title">Student Services</span>
             <button
               id="closeDrawer"
               type="button"
               class="icon-button drawer-close tooltip-end"
-              data-tooltip="Close menu"
+              data-tooltip="Close navigation"
               aria-label="Close navigation"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">

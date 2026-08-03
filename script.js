@@ -613,6 +613,7 @@
     currentRoute: "home",
     openGroupId: "student-profile",
     drawerOpen: false,
+    drawerLastFocused: null,
     lastFocused: null,
     toastId: 0,
     visitedRoutes: new Set(),
@@ -629,6 +630,7 @@
 
   const els = {};
   let routeMap = new Map();
+  let mobileNavMedia = null;
 
   document.addEventListener("DOMContentLoaded", init);
 
@@ -662,9 +664,11 @@
     els.appBoot = document.getElementById("appBoot");
     els.appShell = document.getElementById("appShell");
     els.menuToggle = document.getElementById("menuToggle");
+    els.headerBrand = document.querySelector(".header-brand");
     els.closeDrawer = document.getElementById("closeDrawer");
     els.drawerOverlay = document.getElementById("drawerOverlay");
     els.sidebar = document.getElementById("sidebar");
+    els.sidebarHead = els.sidebar.querySelector(".sidebar-head");
     els.sidebarNav = document.getElementById("sidebarNav");
     els.mainContent = document.getElementById("mainContent");
     els.breadcrumb = document.getElementById("breadcrumb");
@@ -694,9 +698,9 @@
     els.forgotPasswordBtn.addEventListener("click", openForgotPasswordModal);
     els.loginThemeToggle.addEventListener("click", toggleTheme);
     els.logoutBtn.addEventListener("click", logout);
-    els.menuToggle.addEventListener("click", openDrawer);
-    els.closeDrawer.addEventListener("click", closeDrawer);
-    els.drawerOverlay.addEventListener("click", closeDrawer);
+    els.menuToggle.addEventListener("click", toggleMobileDrawer);
+    els.closeDrawer.addEventListener("click", handleDrawerDismiss);
+    els.drawerOverlay.addEventListener("click", handleDrawerDismiss);
     els.sidebarNav.addEventListener("click", handleSidebarClick);
     els.pageOutlet.addEventListener("click", handlePageClick);
     els.pageOutlet.addEventListener("submit", handlePageSubmit);
@@ -705,8 +709,18 @@
     els.notificationToggle.addEventListener("click", toggleNotifications);
 
     document.addEventListener("click", handleDocumentClick);
+    document.addEventListener("pointerdown", handleTooltipPointerDown, true);
+    document.addEventListener("pointerout", handleTooltipPointerOut);
+    document.addEventListener("focusout", handleTooltipFocusOut);
     document.addEventListener("keydown", handleGlobalKeydown);
-    window.addEventListener("resize", handleResize);
+
+    mobileNavMedia = window.matchMedia(MOBILE_NAV_QUERY);
+    if (typeof mobileNavMedia.addEventListener === "function") {
+      mobileNavMedia.addEventListener("change", handleMobileNavChange);
+    } else {
+      mobileNavMedia.addListener(handleMobileNavChange);
+    }
+    syncDrawerForViewport(mobileNavMedia);
   }
 
   function createRouteMap() {
@@ -734,7 +748,7 @@
     });
     map.set("home", {
       route: "home",
-      title: "Welcome",
+      title: `Welcome, ${getFirstName(student.displayName)}`,
       groupId: null,
       groupTitle: null,
       icon: "home"
@@ -846,7 +860,7 @@
     els.loginScreen.hidden = false;
     els.appShell.hidden = true;
     els.skipLink.setAttribute("href", "#loginForm");
-    closeDrawer();
+    closeMobileDrawer();
     closeNotifications();
     closeModal(false);
     window.setTimeout(() => els.username.focus(), 60);
@@ -1202,7 +1216,7 @@
     updateHeaderNav();
     closeNotifications();
     if (isMobileNav()) {
-      closeDrawer();
+      closeMobileDrawer();
     }
 
     const commitRoute = () => {
@@ -1347,7 +1361,6 @@
     return `
       <div class="dashboard-grid">
         <section class="welcome-panel academic-workspace" aria-labelledby="dashboardWelcome">
-          <p class="eyebrow">Welcome back, ${escapeHtml(student.displayName)}</p>
           <h2 id="dashboardWelcome">Academic Workspace</h2>
           <div class="welcome-meta">
             <span class="status-pill">Batch ${escapeHtml(student.batch)}</span>
@@ -1671,7 +1684,7 @@
 
   function renderTable(headers, rows) {
     return `
-      <div class="table-scroll">
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table">
         <table class="data-table">
           <thead>
             <tr>${headers.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr>
@@ -1818,7 +1831,7 @@
             `).join("")}
           </div>
         </div>
-        <div class="calendar-content">
+        <div class="calendar-content" role="region" tabindex="0" aria-label="Class schedule calendar">
           ${state.calendarView === "month" ? renderMonthView() : state.calendarView === "week" ? renderWeekView() : renderDayView()}
         </div>
       </section>
@@ -2968,6 +2981,7 @@
   }
 
   function openModal({ title, content, actions = [], onOpen }) {
+    dismissVisibleTooltips();
     closeModal(false);
     state.lastFocused = document.activeElement;
 
@@ -3013,6 +3027,7 @@
     backdrop.append(modal);
     els.modalRoot.append(backdrop);
     updateScrollLock();
+    updateTooltipLayerSuppression();
 
     backdrop.addEventListener("click", (event) => {
       if (event.target === backdrop || event.target.closest("[data-close-modal]")) {
@@ -3037,6 +3052,7 @@
     }
     els.modalRoot.innerHTML = "";
     updateScrollLock();
+    updateTooltipLayerSuppression();
     if (restoreFocus && state.lastFocused && document.contains(state.lastFocused)) {
       state.lastFocused.focus();
     }
@@ -3151,8 +3167,12 @@
   function toggleNotifications(event) {
     event.stopPropagation();
     const willOpen = els.notificationDropdown.hidden;
+    if (willOpen) {
+      dismissVisibleTooltips();
+    }
     els.notificationDropdown.hidden = !willOpen;
     els.notificationToggle.setAttribute("aria-expanded", String(willOpen));
+    updateTooltipLayerSuppression();
   }
 
   function closeNotifications() {
@@ -3160,40 +3180,183 @@
       els.notificationDropdown.hidden = true;
       els.notificationToggle.setAttribute("aria-expanded", "false");
     }
+    updateTooltipLayerSuppression();
   }
 
-  function openDrawer() {
+  function openMobileDrawer() {
+    if (!isMobileNav() || state.drawerOpen) {
+      return;
+    }
+
+    dismissVisibleTooltips();
+    state.drawerLastFocused = document.activeElement;
+    els.sidebarHead.prepend(els.menuToggle);
     state.drawerOpen = true;
     document.body.classList.add("drawer-open");
+    els.appShell.classList.add("drawer-open");
+    els.sidebar.classList.add("is-open");
+    els.sidebar.removeAttribute("inert");
+    els.sidebar.setAttribute("aria-hidden", "false");
     els.drawerOverlay.hidden = false;
+    els.drawerOverlay.classList.add("is-open");
+    els.drawerOverlay.setAttribute("aria-hidden", "false");
     els.menuToggle.setAttribute("aria-expanded", "true");
+    els.menuToggle.setAttribute("aria-label", "Close navigation");
+    els.menuToggle.setAttribute("data-tooltip", "Close navigation");
     updateScrollLock();
+    updateTooltipLayerSuppression();
     window.setTimeout(() => {
-      const active = els.sidebar.querySelector('[aria-current="page"]');
-      const first = els.sidebar.querySelector("button");
-      (active || first || els.sidebar).focus();
+      if (state.drawerOpen) {
+        els.closeDrawer.focus();
+      }
     }, 30);
   }
 
-  function closeDrawer() {
+  function closeMobileDrawer({ restoreFocus = false } = {}) {
+    const wasOpen = state.drawerOpen;
+    const focusTarget = state.drawerLastFocused || els.menuToggle;
+
     state.drawerOpen = false;
     document.body.classList.remove("drawer-open");
+    if (els.appShell) {
+      els.appShell.classList.remove("drawer-open");
+    }
+    if (els.sidebar) {
+      els.sidebar.classList.remove("is-open");
+    }
     if (els.drawerOverlay) {
+      els.drawerOverlay.classList.remove("is-open");
       els.drawerOverlay.hidden = true;
+      els.drawerOverlay.setAttribute("aria-hidden", "true");
     }
     if (els.menuToggle) {
+      if (els.headerBrand && els.menuToggle.parentElement !== els.headerBrand) {
+        els.headerBrand.insertBefore(els.menuToggle, els.headerBrand.firstElementChild);
+      }
       els.menuToggle.setAttribute("aria-expanded", "false");
+      els.menuToggle.setAttribute("aria-label", "Open navigation");
+      els.menuToggle.setAttribute("data-tooltip", "Menu");
+    }
+    if (els.sidebar) {
+      if (isMobileNav()) {
+        els.sidebar.setAttribute("inert", "");
+        els.sidebar.setAttribute("aria-hidden", "true");
+      } else {
+        els.sidebar.removeAttribute("inert");
+        els.sidebar.removeAttribute("aria-hidden");
+      }
     }
     updateScrollLock();
+    updateTooltipLayerSuppression();
+    state.drawerLastFocused = null;
+
+    if (restoreFocus && wasOpen && focusTarget && document.contains(focusTarget)) {
+      window.setTimeout(() => focusTarget.focus(), 0);
+    }
   }
 
-  function handleResize() {
-    if (!isMobileNav() && state.drawerOpen) {
-      closeDrawer();
+  function toggleMobileDrawer() {
+    if (state.drawerOpen) {
+      closeMobileDrawer({ restoreFocus: true });
+    } else {
+      openMobileDrawer();
+    }
+  }
+
+  function handleDrawerDismiss() {
+    closeMobileDrawer({ restoreFocus: true });
+  }
+
+  function handleMobileNavChange(event) {
+    syncDrawerForViewport(event);
+  }
+
+  function syncDrawerForViewport(mediaQuery) {
+    if (!mediaQuery.matches) {
+      const wasOpen = state.drawerOpen;
+      closeMobileDrawer();
+      if (wasOpen && els.mainContent) {
+        window.setTimeout(() => els.mainContent.focus(), 0);
+      }
+      return;
+    }
+
+    if (!state.drawerOpen && els.sidebar) {
+      els.sidebar.setAttribute("inert", "");
+      els.sidebar.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  function handleTooltipPointerDown(event) {
+    const trigger = event.target.closest && event.target.closest("[data-tooltip]");
+    if (trigger) {
+      dismissTooltip(trigger, "pointer");
+    }
+  }
+
+  function handleTooltipPointerOut(event) {
+    const trigger = event.target.closest && event.target.closest("[data-tooltip]");
+    if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) {
+      return;
+    }
+    if (trigger.dataset.tooltipDismissedBy === "keyboard" && trigger.contains(document.activeElement)) {
+      return;
+    }
+    releaseTooltip(trigger);
+  }
+
+  function handleTooltipFocusOut(event) {
+    const trigger = event.target.closest && event.target.closest("[data-tooltip]");
+    if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) {
+      return;
+    }
+    window.setTimeout(() => {
+      if (!trigger.matches(":hover") && !trigger.contains(document.activeElement)) {
+        releaseTooltip(trigger);
+      }
+    }, 0);
+  }
+
+  function dismissTooltip(trigger, source) {
+    trigger.classList.add("tooltip-dismissed");
+    trigger.dataset.tooltipDismissedBy = source;
+  }
+
+  function releaseTooltip(trigger) {
+    trigger.classList.remove("tooltip-dismissed");
+    delete trigger.dataset.tooltipDismissedBy;
+  }
+
+  function dismissVisibleTooltips() {
+    document.querySelectorAll("[data-tooltip]").forEach((trigger) => {
+      if (trigger.matches(":hover") || trigger.contains(document.activeElement)) {
+        dismissTooltip(trigger, trigger.dataset.tooltipDismissedBy || "layer");
+      }
+    });
+  }
+
+  function updateTooltipLayerSuppression() {
+    const modalOpen = Boolean(els.modalRoot && els.modalRoot.children.length);
+    const notificationsOpen = Boolean(els.notificationDropdown && !els.notificationDropdown.hidden);
+    const shouldSuppress = state.drawerOpen || modalOpen || notificationsOpen;
+
+    if (!shouldSuppress) {
+      document.querySelectorAll("[data-tooltip].tooltip-dismissed").forEach((trigger) => {
+        if (!trigger.matches(":hover") && !trigger.contains(document.activeElement)) {
+          releaseTooltip(trigger);
+        }
+      });
     }
   }
 
   function handleGlobalKeydown(event) {
+    if ((event.key === "Enter" || event.key === " ") && event.target.closest) {
+      const tooltipTrigger = event.target.closest("[data-tooltip]");
+      if (tooltipTrigger) {
+        dismissTooltip(tooltipTrigger, "keyboard");
+      }
+    }
+
     if (event.key !== "Escape") {
       return;
     }
@@ -3204,8 +3367,7 @@
     }
 
     if (state.drawerOpen) {
-      closeDrawer();
-      els.menuToggle.focus();
+      closeMobileDrawer({ restoreFocus: true });
       return;
     }
 
@@ -3214,11 +3376,17 @@
 
   function updateScrollLock() {
     const modalOpen = Boolean(els.modalRoot && els.modalRoot.children.length);
-    document.body.classList.toggle("no-scroll", state.drawerOpen || modalOpen);
+    const shouldLock = state.drawerOpen || modalOpen;
+    document.documentElement.classList.toggle("no-scroll", shouldLock);
+    document.body.classList.toggle("no-scroll", shouldLock);
   }
 
   function isMobileNav() {
-    return window.matchMedia(MOBILE_NAV_QUERY).matches;
+    return mobileNavMedia ? mobileNavMedia.matches : window.matchMedia(MOBILE_NAV_QUERY).matches;
+  }
+
+  function getFirstName(fullName) {
+    return String(fullName || "").trim().split(/\s+/)[0] || "Student";
   }
 
   function prefersReducedMotion() {
