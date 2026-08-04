@@ -631,6 +631,7 @@
   const els = {};
   let routeMap = new Map();
   let mobileNavMedia = null;
+  let headerElevationFrame = 0;
 
   document.addEventListener("DOMContentLoaded", init);
 
@@ -663,12 +664,11 @@
     els.loginThemeToggle = document.getElementById("loginThemeToggle");
     els.appBoot = document.getElementById("appBoot");
     els.appShell = document.getElementById("appShell");
+    els.appHeader = document.querySelector(".app-header");
     els.menuToggle = document.getElementById("menuToggle");
-    els.headerBrand = document.querySelector(".header-brand");
     els.closeDrawer = document.getElementById("closeDrawer");
     els.drawerOverlay = document.getElementById("drawerOverlay");
     els.sidebar = document.getElementById("sidebar");
-    els.sidebarHead = els.sidebar.querySelector(".sidebar-head");
     els.sidebarNav = document.getElementById("sidebarNav");
     els.mainContent = document.getElementById("mainContent");
     els.breadcrumb = document.getElementById("breadcrumb");
@@ -713,6 +713,7 @@
     document.addEventListener("pointerout", handleTooltipPointerOut);
     document.addEventListener("focusout", handleTooltipFocusOut);
     document.addEventListener("keydown", handleGlobalKeydown);
+    window.addEventListener("scroll", requestHeaderElevationSync, { passive: true });
 
     mobileNavMedia = window.matchMedia(MOBILE_NAV_QUERY);
     if (typeof mobileNavMedia.addEventListener === "function") {
@@ -863,6 +864,7 @@
     closeMobileDrawer();
     closeNotifications();
     closeModal(false);
+    syncHeaderElevation();
     window.setTimeout(() => els.username.focus(), 60);
   }
 
@@ -871,7 +873,26 @@
     els.appShell.hidden = false;
     els.skipLink.setAttribute("href", "#mainContent");
     renderNav();
+    syncHeaderElevation();
     navigate(routeMap.has(route) ? route : "home", { focus: false, initial: options.initial });
+  }
+
+  function requestHeaderElevationSync() {
+    if (headerElevationFrame) {
+      return;
+    }
+    headerElevationFrame = window.requestAnimationFrame(() => {
+      headerElevationFrame = 0;
+      syncHeaderElevation();
+    });
+  }
+
+  function syncHeaderElevation() {
+    const scrollOffset = window.scrollY || window.pageYOffset || 0;
+    const shouldElevate = Boolean(els.appHeader && els.appShell && !els.appShell.hidden && scrollOffset > 8);
+    if (els.appHeader) {
+      els.appHeader.classList.toggle("is-scrolled", shouldElevate);
+    }
   }
 
   function logout() {
@@ -1522,7 +1543,7 @@
               </div>
             </div>
             <div class="profile-status-row">
-              <span class="status-pill status-success">Active Student</span>
+              <span class="status-pill is-status status-success">Active Student</span>
             </div>
             <div class="student-summary-grid">
               <div class="student-summary-item">
@@ -1793,8 +1814,8 @@
         ? "status-warning"
         : variant === "error"
           ? "status-error"
-          : "";
-    return `<span class="status-pill ${className}">${escapeHtml(label)}</span>`;
+          : "status-info";
+    return `<span class="status-pill is-status ${className}">${escapeHtml(label)}</span>`;
   }
 
   function renderClassSchedule() {
@@ -3189,13 +3210,12 @@
     }
 
     dismissVisibleTooltips();
+    closeNotifications();
     state.drawerLastFocused = document.activeElement;
-    els.sidebarHead.prepend(els.menuToggle);
     state.drawerOpen = true;
     document.body.classList.add("drawer-open");
     els.appShell.classList.add("drawer-open");
     els.sidebar.classList.add("is-open");
-    els.sidebar.removeAttribute("inert");
     els.sidebar.setAttribute("aria-hidden", "false");
     els.drawerOverlay.hidden = false;
     els.drawerOverlay.classList.add("is-open");
@@ -3230,19 +3250,14 @@
       els.drawerOverlay.setAttribute("aria-hidden", "true");
     }
     if (els.menuToggle) {
-      if (els.headerBrand && els.menuToggle.parentElement !== els.headerBrand) {
-        els.headerBrand.insertBefore(els.menuToggle, els.headerBrand.firstElementChild);
-      }
       els.menuToggle.setAttribute("aria-expanded", "false");
       els.menuToggle.setAttribute("aria-label", "Open navigation");
       els.menuToggle.setAttribute("data-tooltip", "Menu");
     }
     if (els.sidebar) {
       if (isMobileNav()) {
-        els.sidebar.setAttribute("inert", "");
         els.sidebar.setAttribute("aria-hidden", "true");
       } else {
-        els.sidebar.removeAttribute("inert");
         els.sidebar.removeAttribute("aria-hidden");
       }
     }
@@ -3255,7 +3270,11 @@
     }
   }
 
-  function toggleMobileDrawer() {
+  function toggleMobileDrawer(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     if (state.drawerOpen) {
       closeMobileDrawer({ restoreFocus: true });
     } else {
@@ -3263,7 +3282,11 @@
     }
   }
 
-  function handleDrawerDismiss() {
+  function handleDrawerDismiss(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     closeMobileDrawer({ restoreFocus: true });
   }
 
@@ -3282,7 +3305,6 @@
     }
 
     if (!state.drawerOpen && els.sidebar) {
-      els.sidebar.setAttribute("inert", "");
       els.sidebar.setAttribute("aria-hidden", "true");
     }
   }

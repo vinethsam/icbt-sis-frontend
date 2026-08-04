@@ -544,6 +544,16 @@ a {
     border-color var(--transition-speed) ease;
 }
 
+.primary-button .icon,
+.secondary-button .icon,
+.ghost-button .icon,
+.danger-button .icon,
+.soft-button .icon,
+.table-action .icon,
+.compact-action .icon {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
 .primary-button {
   color: #ffffff;
   background: var(--action-primary);
@@ -681,6 +691,20 @@ a {
   color: var(--error);
   background: rgba(198, 40, 54, 0.1);
   border-color: rgba(198, 40, 54, 0.2);
+}
+
+.status-pill.is-status {
+  gap: 6px;
+}
+
+.status-pill.is-status::before {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  content: "";
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.88;
 }
 
 .card {
@@ -1100,7 +1124,12 @@ textarea::placeholder {
   padding: 8px 24px;
   background: #e4e9ee;
   border-bottom: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
+  transition: box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.app-header.is-scrolled {
+  box-shadow: 0 6px 18px rgba(17, 12, 45, 0.08);
 }
 
 [data-theme="light"] .app-header {
@@ -1114,6 +1143,10 @@ textarea::placeholder {
   --header-control-hover: rgba(255, 255, 255, 0.11);
   background: linear-gradient(90deg, #64717d 0%, #53616f 30%, #3c4b5b 62%, #263444 100%);
   border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .app-header.is-scrolled {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
 }
 
 .header-brand,
@@ -1199,13 +1232,12 @@ textarea::placeholder {
 
 .notification-indicator {
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: 6px;
+  right: 6px;
   width: 8px;
   height: 8px;
-  box-sizing: content-box;
   background: var(--danger);
-  border: 2px solid #d3e0e9;
+  border: 0;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1349,10 +1381,6 @@ textarea::placeholder {
   color: #ffffff;
   background: var(--header-control-hover);
   border-color: rgba(255, 255, 255, 0.22);
-}
-
-[data-theme="dark"] .notification-indicator {
-  border-color: #263444;
 }
 
 .student-chip-text {
@@ -1728,6 +1756,24 @@ textarea::placeholder {
 .welcome-panel > * {
   position: relative;
   z-index: 1;
+}
+
+.academic-workspace::after {
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 3vw, 34px);
+  z-index: 0;
+  width: clamp(72px, 7vw, 92px);
+  aspect-ratio: 1;
+  content: "";
+  background: url("assets/brand/icbt-logo--80x80.png") center / contain no-repeat;
+  opacity: 0.045;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .academic-workspace::after {
+  opacity: 0.06;
 }
 
 .welcome-panel h2 {
@@ -2885,6 +2931,10 @@ textarea::placeholder {
   background: var(--surface-soft);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 .document-icon,
@@ -3076,6 +3126,10 @@ textarea::placeholder {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 .book-cover {
@@ -3179,6 +3233,10 @@ textarea::placeholder {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 .graduation-date {
@@ -3813,7 +3871,13 @@ textarea::placeholder {
     linear-gradient(180deg, var(--surface), var(--surface-soft));
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 1px 0 color-mix(in srgb, var(--surface-raised) 72%, transparent);
+}
+
+.empty-state > div {
+  width: min(100%, 680px);
 }
 
 .empty-icon {
@@ -3827,6 +3891,9 @@ textarea::placeholder {
   background: var(--light-blue);
   border: 1px solid rgba(7, 90, 168, 0.18);
   border-radius: var(--radius-lg);
+  box-shadow:
+    0 8px 20px color-mix(in srgb, var(--primary-blue) 8%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--surface-raised) 46%, transparent);
 }
 
 .empty-icon svg {
@@ -3839,12 +3906,15 @@ textarea::placeholder {
   margin: 0 auto 8px;
   color: var(--dark-navy);
   font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .empty-state p {
   max-width: 660px;
   margin: 0 auto;
   color: var(--secondary-text);
+  line-height: 1.6;
 }
 
 .info-card {
@@ -4081,11 +4151,20 @@ textarea::placeholder {
   height: 100dvh;
   background: var(--overlay-scrim);
   overscroll-behavior: contain;
+  visibility: hidden;
+  opacity: 0;
   pointer-events: none;
+  touch-action: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    visibility 0s linear var(--duration-fast);
 }
 
 .drawer-overlay.is-open {
+  visibility: visible;
+  opacity: 1;
   pointer-events: auto;
+  transition-delay: 0s;
 }
 
 /* Responsive */
@@ -4179,17 +4258,33 @@ textarea::placeholder {
     padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
     border-right: 1px solid var(--border-color);
     box-shadow: var(--shadow-lg);
-    transform: translateX(-105%);
-    transition: transform 240ms ease;
-    pointer-events: auto;
+    transform: translate3d(-105%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    touch-action: pan-y;
+    isolation: isolate;
+    backface-visibility: hidden;
+    will-change: transform;
+    transition:
+      transform 240ms ease,
+      visibility 0s linear 240ms;
   }
 
   .sidebar.is-open {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
-  .sidebar .drawer-close,
-  .sidebar .menu-toggle {
+  .sidebar-head {
+    position: relative;
+    z-index: var(--z-drawer-controls);
+    flex: 0 0 auto;
+    pointer-events: auto;
+  }
+
+  .sidebar .drawer-close {
     display: inline-flex;
     position: relative;
     z-index: var(--z-drawer-controls);
@@ -4197,6 +4292,20 @@ textarea::placeholder {
     height: 44px;
     min-height: 44px;
     pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .sidebar-nav {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    touch-action: pan-y;
+  }
+
+  .sidebar .nav-group-button,
+  .sidebar .nav-direct-button,
+  .sidebar .nav-link {
+    touch-action: manipulation;
   }
 
   .main-content {
@@ -4296,6 +4405,16 @@ textarea::placeholder {
 
   .main-content {
     padding: 20px 16px;
+  }
+
+  .academic-workspace::after {
+    right: 16px;
+    width: 64px;
+    opacity: 0.035;
+  }
+
+  [data-theme="dark"] .academic-workspace::after {
+    opacity: 0.05;
   }
 
   .modal-header .icon-button {
@@ -4884,6 +5003,16 @@ textarea::placeholder {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .primary-button:hover .icon,
+  .secondary-button:hover .icon,
+  .ghost-button:hover .icon,
+  .danger-button:hover .icon,
+  .soft-button:hover .icon,
+  .table-action:hover .icon,
+  .compact-action:hover .icon {
+    transform: translateY(-1px);
+  }
+
   .compact-action:hover,
   .choice-card:hover,
   .calendar-event:hover,
@@ -4911,6 +5040,25 @@ textarea::placeholder {
   .document-card:hover {
     border-color: color-mix(in srgb, var(--primary-blue) 28%, var(--border-color));
     box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .primary-button:active,
+  .secondary-button:active,
+  .ghost-button:active,
+  .danger-button:active,
+  .soft-button:active,
+  .table-action:active,
+  .compact-action:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .icon-button:active {
+    transform: scale(0.96);
+  }
+
+  .password-field .icon-button:active {
+    transform: translateY(-50%) scale(0.96);
   }
 }
 
