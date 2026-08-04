@@ -1,4 +1,4 @@
-##ICBT Student Information System (Concept)
+ICBT Student Information System (Concept)
 
 A modern redesign of the ICBT Student Information System, developed independently by an ICBT student to explore how the student experience could be improved through better UI/UX and modern web technologies.
 
