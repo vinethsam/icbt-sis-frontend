@@ -1758,22 +1758,39 @@ textarea::placeholder {
   z-index: 1;
 }
 
+.academic-workspace {
+  isolation: isolate;
+}
+
 .academic-workspace::after {
   position: absolute;
-  top: 50%;
-  right: clamp(20px, 3vw, 34px);
+  right: clamp(-112px, -6vw, -55px);
+  bottom: clamp(-72px, -4vw, -44px);
   z-index: 0;
-  width: clamp(72px, 7vw, 92px);
+  width: clamp(280px, 32vw, 430px);
   aspect-ratio: 1;
   content: "";
-  background: url("assets/brand/icbt-logo--80x80.png") center / contain no-repeat;
-  opacity: 0.045;
-  transform: translateY(-50%);
+  background-color: var(--workspace-watermark);
+  background-image: url("assets/brand/ICBT-crest.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-blend-mode: luminosity;
+  -webkit-mask-image: url("assets/brand/ICBT-crest.png");
+  mask-image: url("assets/brand/ICBT-crest.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  opacity: var(--workspace-watermark-opacity);
   pointer-events: none;
 }
 
-[data-theme="dark"] .academic-workspace::after {
-  opacity: 0.06;
+[data-theme="dark"] .academic-workspace {
+  --workspace-watermark: #79bced;
+  --workspace-watermark-opacity: 0.09;
 }
 
 .welcome-panel h2 {
@@ -1801,6 +1818,8 @@ textarea::placeholder {
 }
 
 [data-theme="light"] .academic-workspace {
+  --workspace-watermark: #0a5599;
+  --workspace-watermark-opacity: 0.075;
   color: #16324a;
   background:
     linear-gradient(135deg, #eaf4fc 0%, #d7e9f7 52%, #f4f8fc 100%);
@@ -4408,13 +4427,17 @@ textarea::placeholder {
   }
 
   .academic-workspace::after {
-    right: 16px;
-    width: 64px;
-    opacity: 0.035;
+    right: -64px;
+    bottom: -42px;
+    width: clamp(210px, 65vw, 280px);
+  }
+
+  [data-theme="light"] .academic-workspace::after {
+    opacity: 0.065;
   }
 
   [data-theme="dark"] .academic-workspace::after {
-    opacity: 0.05;
+    opacity: 0.08;
   }
 
   .modal-header .icon-button {
